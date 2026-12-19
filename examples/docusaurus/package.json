@@ -3,6 +3,6 @@
   "description": "MDX Preview example for Docusaurus projects",
   "private": true,
   "dependencies": {
-    "@docusaurus/preset-classic": "^3.0.0"
+    "@docusaurus/preset-classic": "^3.10.2"
   }
 }

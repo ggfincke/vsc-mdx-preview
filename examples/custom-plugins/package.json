@@ -4,9 +4,9 @@
   "private": true,
   "description": "Example showing custom plugins and component mapping",
   "dependencies": {
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "remark-toc": "^9.0.0",
-    "remark-emoji": "^4.0.1",
+    "remark-emoji": "^5.0.2",
     "rehype-external-links": "^3.0.0"
   }
 }

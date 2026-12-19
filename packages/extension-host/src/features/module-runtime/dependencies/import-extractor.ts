@@ -1,7 +1,10 @@
 // packages/extension-host/src/features/module-runtime/dependencies/import-extractor.ts
 // consolidated import/export specifier extraction from JavaScript/TypeScript code
 
-import { init as initLexer, parse as parseImports } from 'es-module-lexer';
+import {
+  init as initLexer,
+  parse as parseImports,
+} from 'es-module-lexer/minimal';
 import {
   LogTags,
   type ModuleDependency,
@@ -17,9 +20,6 @@ const getBabelParser = createLazyImport(() =>
   import('@babel/core').then(({ transformAsync }) => ({ transformAsync }))
 );
 
-// lexer initialization state
-let lexerInitialized = false;
-
 // admit complete module keywords; the parser discards inert matches
 const IMPORT_PATTERN = /(?:^|[^\w$])(?:import|export)(?![\w$])/;
 const REQUIRE_PATTERN =
@@ -33,14 +33,6 @@ function mightHaveRequires(code: string): boolean {
 // return false if definitely no imports (skip parsing for performance)
 function mightHaveImports(code: string): boolean {
   return IMPORT_PATTERN.test(code) || mightHaveRequires(code);
-}
-
-// ensure es-module-lexer is initialized
-async function ensureLexerInitialized(): Promise<void> {
-  if (!lexerInitialized) {
-    await initLexer;
-    lexerInitialized = true;
-  }
 }
 
 const IMPORT_RUNTIME_PREFIX = '\0mdx-forge:import\0';
@@ -89,7 +81,7 @@ export async function rewriteImportRuntimeRequests(
     return code;
   }
 
-  await ensureLexerInitialized();
+  await initLexer();
   try {
     const [imports] = parseImports(code);
     const replacements = imports
@@ -126,7 +118,7 @@ export async function protectComputedDynamicImports(
     return { code, marker: null };
   }
 
-  await ensureLexerInitialized();
+  await initLexer();
   try {
     const [imports] = parseImports(code);
     const computedImports = imports.filter(
@@ -175,7 +167,7 @@ export async function rewriteLiteralDynamicImportsToRequire(
     return code;
   }
 
-  await ensureLexerInitialized();
+  await initLexer();
   try {
     const [imports] = parseImports(code);
     const replacements = imports
@@ -226,7 +218,7 @@ export async function extractModuleDependencies(
     return [];
   }
 
-  await ensureLexerInitialized();
+  await initLexer();
 
   try {
     const [imports] = parseImports(code);

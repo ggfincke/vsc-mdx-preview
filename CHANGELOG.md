@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.8] - 2026-12-18
+
+### Fixed
+
+- Load Starlight shims and styles for explicit imports even when the detected framework is Generic. This includes `Icon` and `LinkButton`.
+- Explain unsupported Astro imports before transpilation and respect the setting that disables component shims.
+- Recognize locally declared MDX components and use the compiler’s rules for identifiers and member names.
+- Refresh changed imports even when the entry document is unchanged. Keep watching dependencies when the same document reopens.
+- Apply document framework overrides consistently and restore generic preloads when an override is removed.
+- Compile inline Tailwind CSS in document order, honor JavaScript configuration through CSS directives, and resolve stylesheet imports from their original locations.
+- Keep HTML export responsive when an asset stalls after sending headers. Continue exporting the rest of the document if the asset times out.
+- Detect diagrams added after Trusted Mode finishes loading and release observers when the preview container is replaced.
+
+### Performance
+
+- Reuse fetched and encoded images and fonts within each HTML export.
+
+### Changed
+
+- Update to mdx-forge 0.11.0 and refresh extension, webview, and example dependencies.
+- Verify the packaged VSIX and reuse the same file across release destinations.
+
 ## [1.7.7] - 2026-08-18
 
 ### Changed
