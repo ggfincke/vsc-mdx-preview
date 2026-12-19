@@ -7,25 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.8] - 2026-12-18
+
 ### Fixed
 
-- Recognize locally declared MDX components and share compiler identifier/member-name semantics without reparsing editor documents.
-- Refresh changed imports even when the entry document version is unchanged, and preserve dependency tracking when reopening the same document.
+- Load Starlight shims and styles for explicit imports even when the detected framework is Generic. This includes `Icon` and `LinkButton`.
+- Explain unsupported Astro imports before transpilation and respect the setting that disables component shims.
+- Recognize locally declared MDX components and use the compiler’s rules for identifiers and member names.
+- Refresh changed imports even when the entry document is unchanged. Keep watching dependencies when the same document reopens.
 - Apply document framework overrides consistently and restore generic preloads when an override is removed.
-- Compile inline Tailwind CSS in document order, honor JavaScript configuration through CSS directives, and resolve stylesheet imports from their authored locations.
-- Keep HTML export responsive when an asset's response body stalls after headers; preserve the rest of the export when that asset times out.
-- Observe diagrams added after Trusted Mode finishes loading and release diagram observers when the preview container is replaced.
+- Compile inline Tailwind CSS in document order, honor JavaScript configuration through CSS directives, and resolve stylesheet imports from their original locations.
+- Keep HTML export responsive when an asset stalls after sending headers. Continue exporting the rest of the document if the asset times out.
+- Detect diagrams added after Trusted Mode finishes loading and release observers when the preview container is replaced.
 
 ### Performance
 
-- Reuse fetched and encoded image/font assets across repeated image and stylesheet references within each HTML export.
+- Reuse fetched and encoded images and fonts within each HTML export.
 
-## [1.7.8] - Unreleased
+### Changed
 
-### Fixed
-
-- Resolve explicit Starlight component imports even when framework detection is Generic; load their shims and CSS before evaluation.
-- Explain unsupported Astro imports before attempting JavaScript transpilation, respecting disabled shims.
+- Update to mdx-forge 0.11.0 and refresh extension, webview, and example dependencies.
+- Verify the packaged VSIX and reuse the same file across release destinations.
 
 ## [1.7.7] - 2026-08-18
 
