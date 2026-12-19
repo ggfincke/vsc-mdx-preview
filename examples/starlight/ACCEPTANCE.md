@@ -1,7 +1,7 @@
 # Starlight compatibility fixture
 
 This is a minimal reproduction of issue #133's routing failure, not the
-reporter's original project. Dependencies are pinned to Starlight 0.42.0 and
+reporter's original project. Dependencies are pinned to Starlight 0.43.3 and
 its declared Astro/markdown peers.
 
 Open shim-compatibility.mdx in a trusted VS Code workspace with scripts enabled.

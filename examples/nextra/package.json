@@ -3,6 +3,6 @@
   "description": "MDX Preview example for Nextra projects",
   "private": true,
   "dependencies": {
-    "nextra": "^3.0.0"
+    "nextra": "^4.6.1"
   }
 }
