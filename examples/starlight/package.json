@@ -3,8 +3,11 @@
   "description": "MDX Preview example for Astro Starlight projects",
   "private": true,
   "dependencies": {
-    "@astrojs/starlight": "0.43.3",
+    "@astrojs/starlight": "0.43.4",
     "astro": "7.5.2",
     "@astrojs/markdown-remark": "7.4.0"
+  },
+  "overrides": {
+    "inline-style-parser": "^0.2.11"
   }
 }
