@@ -44,6 +44,8 @@ Do not keep out-of-policy coverage as `it.skip(...)` or `describe.skip(...)`. Re
 
 ## Running Tests
 
+Use `npm ci` to install the locked dependencies. Vitest resolves `mdx-forge` through the installed package's exports, just as the extension build does. A sibling Forge checkout has no effect.
+
 ```bash
 # Run the production-critical suite
 npm test
@@ -54,6 +56,19 @@ npm run check:test-philosophy
 # Watch mode
 npm run test:watch
 ```
+
+## Packaged preview smoke test
+
+Run on Linux with an active Wayland or X11 display (headless Sway works), `unzip`, the repo's Node/npm toolchain, and VS Code Desktop. The runner defaults to `/usr/share/code/code`. Set `VSCODE_EXECUTABLE` to the absolute desktop binary path for another installation. Use a trusted, locally built VSIX.
+
+```bash
+npm run test:vsix -- ./vsc-mdx-preview-1.7.9.vsix
+```
+
+Each case unpacks the supplied VSIX and a small test driver into a fresh extensions directory without `unifiedjs.vscode-mdx`. The runner creates a disposable profile and workspace under `.vscode-test/`, opens the preview through VS Code, and reads its rendered webview through an ephemeral loopback DevTools port. Each window gets 45 seconds to render. The runner closes the windows and removes the temporary files.
+
+- In Restricted Mode the driver verifies that VS Code reports an untrusted workspace with scripts requested. The static heading and Safe Mode warning must appear without the imported JSX module's execution marker or rendered output.
+- In trusted windows (`--disable-workspace-trust`), the root `index.mdx` must render its local JSX component. With `mdx-preview.framework` set to `nextjs`, the same `next/link` import must render the shim's anchor with shims enabled and the fixture package's distinct text with `mdx-preview.componentShims` set to `false`. The runner checks both a live change and a fresh window with shims disabled.
 
 ## Adding Or Expanding Tests
 

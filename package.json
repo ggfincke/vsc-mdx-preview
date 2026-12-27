@@ -800,6 +800,7 @@
     "test:watch": "vitest --config tests/vitest.config.ts",
     "test:webview": "vitest run --config tests/vitest.config.ts tests/webview",
     "test:all": "vitest run --config tests/vitest.config.ts",
+    "test:vsix": "tsx scripts/smoke-vsix.ts",
     "lint": "eslint packages/extension-host packages/contracts packages/runtime-utils packages/codegen && npm run lint -w webview && npm run check:guardrails",
     "lint:fix": "eslint packages/extension-host packages/contracts packages/runtime-utils packages/codegen --fix && npm run lint:fix -w webview && npm run check:guardrails",
     "deps:check": "depcruise packages --config .dependency-cruiser.cjs",
