@@ -630,7 +630,7 @@
           "markdownDescription": "Framework for MDX rendering. When set to `auto`, detects framework from workspace `package.json` dependencies.",
           "scope": "resource"
         },
-        "mdx-preview.framework.componentShims": {
+        "mdx-preview.componentShims": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "Enable framework component shims (Tabs, Cards, etc.) in Trusted Mode. Provides preview-compatible versions of framework-specific components.",
@@ -875,7 +875,7 @@
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0"
   },
-  "extensionDependencies": [
+  "extensionPack": [
     "unifiedjs.vscode-mdx"
   ],
   "overrides": {

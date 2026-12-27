@@ -325,9 +325,11 @@ MDX Preview loads sass from your workspace's `node_modules`, not from the extens
 3. Verify component shims are enabled:
    ```json
    {
-     "mdx-preview.framework.componentShims": true
+     "mdx-preview.componentShims": true
    }
    ```
+
+   If VS Code ignores `mdx-preview.framework.componentShims`, rename it to `mdx-preview.componentShims` and keep the same value.
 
 ### Starlight
 

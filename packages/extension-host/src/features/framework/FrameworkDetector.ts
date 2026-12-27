@@ -90,11 +90,12 @@ export class FrameworkDetector extends WithSubscribers<
 
     // G.2 optimization: defer FileSystemWatcher creation to ensureFileWatcher()
 
-    // watch for framework setting changes via centralized dispatcher
+    // rebuild the webview when its cached framework aliases change
     this.addDisposable(
-      getConfigManager().onDidChangeKey(SETTINGS.FRAMEWORK, () => {
-        this.invalidateAllCaches();
-      })
+      getConfigManager().onDidChangeKey(
+        [SETTINGS.FRAMEWORK, SETTINGS.FRAMEWORK_SHIMS],
+        () => this.invalidateAllCaches()
+      )
     );
   }
 

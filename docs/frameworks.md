@@ -442,11 +442,13 @@ Control whether framework-specific shims are loaded:
 
 ```json
 {
-  "mdx-preview.framework.componentShims": true
+  "mdx-preview.componentShims": true
 }
 ```
 
 When disabled, framework imports like `@theme/Tabs` will attempt to resolve from your actual `node_modules`.
+
+If you used `mdx-preview.framework.componentShims`, rename it to `mdx-preview.componentShims` to avoid a conflict with the framework selector.
 
 ### Built-in Components
 
@@ -488,7 +490,7 @@ When enabled (default), you can use `<Callout>`, `<Tabs>`, etc. without explicit
 
 1. Verify you're in Trusted Mode (`mdx-preview.preview.enableScripts: true`)
 2. Check the import path matches supported patterns
-3. Verify component shims are enabled (`mdx-preview.framework.componentShims: true`)
+3. Verify component shims are enabled (`mdx-preview.componentShims: true`)
 4. Check the webview console for errors (Command: "Developer: Open Webview Developer Tools")
 
 ### Shim Style Differences

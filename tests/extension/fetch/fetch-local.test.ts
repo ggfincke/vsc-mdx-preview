@@ -170,7 +170,7 @@ describe('fetchLocal', () => {
           message: expect.stringContaining(
             enabled
               ? 'replace this custom Astro'
-              : 'Enable mdx-preview.framework.componentShims'
+              : 'Enable mdx-preview.componentShims'
           ),
         }),
         expect.any(Object)

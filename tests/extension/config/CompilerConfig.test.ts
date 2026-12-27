@@ -59,7 +59,7 @@ const BASE_SETTINGS = {
   'tailwind.cacheTtlSeconds': 30,
   'tailwind.compilationTimeout': 2000,
   framework: 'auto',
-  'framework.componentShims': true,
+  componentShims: true,
   'components.builtins': true,
   'components.unknownBehavior': 'placeholder',
 };

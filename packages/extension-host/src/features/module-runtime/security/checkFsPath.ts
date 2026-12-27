@@ -135,8 +135,8 @@ async function getRootDirectoryPathAsync(
     // use sync containment if paths don't exist (for unit tests)
     const isInside =
       realFolderPath && realEntryDir
-        ? await isPathWithinAsync(effectiveEntryDir, effectiveFolderPath, false)
-        : isPathWithin(effectiveEntryDir, effectiveFolderPath, false);
+        ? await isPathWithinAsync(effectiveEntryDir, effectiveFolderPath)
+        : isPathWithin(effectiveEntryDir, effectiveFolderPath);
 
     if (isInside) {
       matchingFolders.push(effectiveFolderPath);

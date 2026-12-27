@@ -35,7 +35,7 @@ From a `.vsix` file (pre-release builds ahead of the Marketplace):
 1. Download the `.vsix` from the [GitHub releases page](https://github.com/ggfincke/vsc-mdx-preview/releases)
 2. In VS Code: Extensions view -> `...` menu -> **Install from VSIX...**, or run `code --install-extension vsc-mdx-preview-<version>.vsix`
 
-The [MDX](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) extension is installed automatically for syntax highlighting (skipped if offline — install it manually if `.mdx` files show no coloring).
+VS Code automatically installs the [MDX](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) extension alongside MDX Preview for editor syntax highlighting. If you installed offline, you can install it separately. MDX Preview recognizes `.mdx` files on its own and can still show a Safe Mode preview when VS Code disables the MDX extension in Restricted Mode.
 
 ## Quick Start
 
@@ -164,12 +164,14 @@ See [Security](./docs/security.md) for the full security model.
 | `mdx-preview.preview.scrollSync`               | `"off"`              | Scroll sync: `off`, `editorToPreview`, `previewToEditor`, `bidirectional` |
 | `mdx-preview.preview.shimSideRail`             | `true`               | Show side accent rails on callout/admonition shims          |
 | `mdx-preview.preview.openMdxLinksInPreview`    | `true`               | Open `.mdx` links in preview                                |
-| `mdx-preview.framework.componentShims`         | `true`               | Enable framework component shims                            |
+| `mdx-preview.componentShims`                   | `true`               | Enable framework component shims                            |
 | `mdx-preview.components.builtins`              | `true`               | Enable built-in component shims                             |
 | `mdx-preview.components.unknownBehavior`       | `"placeholder"`      | Unknown component handling: `strip`, `placeholder`, `raw`   |
 | `mdx-preview.diagrams.plantUmlServer`          | `"https://kroki.io"` | PlantUML render server (receives diagram source; trusted workspaces only) |
 | `mdx-preview.diagrams.mermaidIconPacks`        | `[]`                 | Iconify icon packs for Mermaid `architecture-beta` diagrams |
 | `mdx-preview.build.useSucraseTranspiler`       | `false`              | Use Sucrase instead of Babel                                |
+
+If you set `mdx-preview.framework.componentShims` in `settings.json`, manually rename it to `mdx-preview.componentShims` and keep its value. VS Code could ignore the old key because it conflicted with the framework selector, `mdx-preview.framework`. Leave the selector unchanged.
 
 This table covers the most common settings. See [Configuration](./docs/configuration.md) for the full reference, including Tailwind tuning (`mdx-preview.tailwind.*`) and advanced options (`mdx-preview.advanced.*`).
 

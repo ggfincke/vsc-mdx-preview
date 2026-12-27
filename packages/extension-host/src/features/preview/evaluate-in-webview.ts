@@ -158,7 +158,11 @@ async function waitForHandshakeAndPushBaseState(
   }
   preview.pushRuntimeConfiguration();
 
-  log.debug(`Sending framework to webview: ${context.framework}`);
-  await webviewHandle.setFramework(context.framework);
+  // preloaded framework aliases take precedence over workspace imports
+  const preloadFramework = context.effectiveConfig.frameworkComponentShims
+    ? context.framework
+    : 'generic';
+  log.debug(`Sending framework to webview: ${preloadFramework}`);
+  await webviewHandle.setFramework(preloadFramework);
   return isCurrent();
 }

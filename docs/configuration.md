@@ -93,7 +93,7 @@ provides one. Authored blocks retain their document order.
 | Setting                      | Type    | Default         | Description                                                                                  |
 | ---------------------------- | ------- | --------------- | -------------------------------------------------------------------------------------------- |
 | `framework`                  | string  | `"auto"`        | Framework mode: `"auto"`, `"generic"`, `"docusaurus"`, `"starlight"`, `"nextra"`, `"nextjs"` |
-| `framework.componentShims`   | boolean | `true`          | Enable framework-specific component shims                                                    |
+| `componentShims`             | boolean | `true`          | Enable framework-specific component shims                                                    |
 | `components.builtins`        | boolean | `true`          | Enable built-in generic components such as `Callout` and `Tabs`                              |
 | `components.unknownBehavior` | string  | `"placeholder"` | Safe Mode unknown component behavior: `"strip"`, `"placeholder"`, `"raw"`                    |
 
@@ -101,6 +101,12 @@ A `framework` value in the applicable project configuration file takes precedenc
 over the VS Code setting. Without a file override, the explicit setting wins,
 followed by package detection and the generic fallback. Resolution, component
 classification, and preview framework assets use this same selection.
+
+Rename `mdx-preview.framework.componentShims` to `mdx-preview.componentShims`
+in `settings.json`. VS Code can discard the old key when the same file sets
+`mdx-preview.framework`. Preview still reads the old value when available.
+Folder settings override workspace settings, which override user settings.
+At the same scope, the new key wins.
 
 ### Advanced Settings
 
