@@ -4,8 +4,13 @@
 import * as vscode from 'vscode';
 import { createTaggedLogger } from '../logging/logger';
 import { WithSubscribers } from '../../app/services/SingletonService';
-import { LogTags } from '@mdx-preview/contracts';
-import { DEFAULTS, type SettingKey, type SettingTypes } from './setting-keys';
+import { FRAMEWORK_SETTINGS, LogTags } from '@mdx-preview/contracts';
+import {
+  DEFAULTS,
+  SETTINGS,
+  type SettingKey,
+  type SettingTypes,
+} from './setting-keys';
 
 // re-export setting keys & types so existing consumers don't break
 export {
@@ -23,7 +28,68 @@ export {
 
 const log = createTaggedLogger(LogTags.CONFIG_MANAGER);
 
+const LEGACY_FRAMEWORK_SHIMS_KEY = 'framework.componentShims';
+const RESOURCE_SCOPES = [
+  'workspaceFolderValue',
+  'workspaceValue',
+  'globalValue',
+  'defaultValue',
+] as const;
+
+type SettingInspection<T> = Partial<
+  Record<(typeof RESOURCE_SCOPES)[number], T>
+>;
 type ConfigChangeCallback = (affectedKeys: SettingKey[]) => void;
+
+// VS Code can expose the old nested toggle as an object in place of the selector
+function inspectSetting<K extends SettingKey>(
+  config: vscode.WorkspaceConfiguration,
+  key: K
+): SettingInspection<SettingTypes[K]> | undefined {
+  const current = config.inspect<SettingTypes[K]>(key);
+  if (key !== SETTINGS.FRAMEWORK && key !== SETTINGS.FRAMEWORK_SHIMS) {
+    return current;
+  }
+
+  const result: SettingInspection<unknown> = {};
+  if (key === SETTINGS.FRAMEWORK) {
+    for (const scope of RESOURCE_SCOPES) {
+      result[scope] = FRAMEWORK_SETTINGS.find((id) => id === current?.[scope]);
+    }
+  } else {
+    const legacy = config.inspect<boolean>(LEGACY_FRAMEWORK_SHIMS_KEY);
+    const framework = config.inspect<{ componentShims?: boolean }>(
+      SETTINGS.FRAMEWORK
+    );
+    for (const scope of RESOURCE_SCOPES) {
+      // prefer the new key within each scope so folder overrides still win
+      result[scope] = [
+        current?.[scope],
+        legacy?.[scope],
+        framework?.[scope]?.componentShims,
+      ].find((value) => typeof value === 'boolean');
+    }
+  }
+  return result as SettingInspection<SettingTypes[K]>;
+}
+
+function readSetting<K extends SettingKey>(
+  config: vscode.WorkspaceConfiguration,
+  key: K
+): SettingTypes[K] {
+  if (key !== SETTINGS.FRAMEWORK && key !== SETTINGS.FRAMEWORK_SHIMS) {
+    return config.get<SettingTypes[K]>(key, DEFAULTS[key]);
+  }
+
+  const values = inspectSetting(config, key);
+  return (
+    values?.workspaceFolderValue ??
+    values?.workspaceValue ??
+    values?.globalValue ??
+    values?.defaultValue ??
+    DEFAULTS[key]
+  );
+}
 
 // * centralized configuration manager for MDX Preview w/ type safety & change notifications
 export class ConfigManager extends WithSubscribers<
@@ -48,7 +114,7 @@ export class ConfigManager extends WithSubscribers<
   // retrieve config value w/ type safety
   get<K extends SettingKey>(key: K, scope?: vscode.Uri): SettingTypes[K] {
     const config = vscode.workspace.getConfiguration('mdx-preview', scope);
-    return config.get<SettingTypes[K]>(key, DEFAULTS[key]);
+    return readSetting(config, key);
   }
 
   // retrieve all config values as an object
@@ -56,9 +122,9 @@ export class ConfigManager extends WithSubscribers<
     const config = vscode.workspace.getConfiguration('mdx-preview', scope);
     const result = {} as SettingTypes;
     for (const key of Object.keys(DEFAULTS) as SettingKey[]) {
-      (result as unknown as Record<string, unknown>)[key] = config.get(
-        key,
-        DEFAULTS[key]
+      (result as unknown as Record<string, unknown>)[key] = readSetting(
+        config,
+        key
       );
     }
     return result;
@@ -78,16 +144,11 @@ export class ConfigManager extends WithSubscribers<
   inspect<K extends SettingKey>(
     key: K,
     scope?: vscode.Uri
-  ):
-    | {
-        defaultValue?: SettingTypes[K];
-        globalValue?: SettingTypes[K];
-        workspaceValue?: SettingTypes[K];
-        workspaceFolderValue?: SettingTypes[K];
-      }
-    | undefined {
-    const config = vscode.workspace.getConfiguration('mdx-preview', scope);
-    return config.inspect<SettingTypes[K]>(key);
+  ): SettingInspection<SettingTypes[K]> | undefined {
+    return inspectSetting(
+      vscode.workspace.getConfiguration('mdx-preview', scope),
+      key
+    );
   }
 
   // register callback for configuration changes
@@ -113,8 +174,13 @@ export class ConfigManager extends WithSubscribers<
     event: vscode.ConfigurationChangeEvent
   ): void {
     // determine which keys changed
-    const affectedKeys = (Object.keys(DEFAULTS) as SettingKey[]).filter((key) =>
-      event.affectsConfiguration(`mdx-preview.${key}`)
+    const affectedKeys = (Object.keys(DEFAULTS) as SettingKey[]).filter(
+      (key) =>
+        event.affectsConfiguration(`mdx-preview.${key}`) ||
+        (key === SETTINGS.FRAMEWORK_SHIMS &&
+          event.affectsConfiguration(
+            `mdx-preview.${LEGACY_FRAMEWORK_SHIMS_KEY}`
+          ))
     );
 
     if (affectedKeys.length === 0) {

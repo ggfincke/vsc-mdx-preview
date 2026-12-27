@@ -82,7 +82,7 @@ export const SETTINGS_DEFAULTS = {
   'tailwind.cacheTtlSeconds': DEFAULT_TAILWIND_CACHE_TTL_SECONDS,
   'tailwind.compilationTimeout': DEFAULT_TAILWIND_COMPILATION_TIMEOUT_MS,
   framework: DEFAULT_FRAMEWORK,
-  'framework.componentShims': DEFAULT_FRAMEWORK_COMPONENT_SHIMS,
+  componentShims: DEFAULT_FRAMEWORK_COMPONENT_SHIMS,
   'components.builtins': DEFAULT_COMPONENTS_BUILTINS,
   'components.unknownBehavior': DEFAULT_COMPONENTS_UNKNOWN_BEHAVIOR,
   'advanced.watcherDebounceMs': DEFAULT_WATCHER_DEBOUNCE_MS,

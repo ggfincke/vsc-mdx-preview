@@ -1,6 +1,5 @@
 // tests/shared/constant-parity.test.ts
 // verify cross-repo constant alignment & theme label completeness
-// prevent runtime, settings, preload ID & framework union drift
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,24 +13,6 @@ import {
 import { CODE_COPY_FEEDBACK_DURATION_MS } from '../../packages/webview-client/src/app/constants';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-
-// resolve a file from installed node_modules or sibling repo checkout
-// prefer src (dev/sibling checkout); fall back to shipped dist (published pkg ships dist only, e.g. CI)
-function resolveFromMdxForge(srcRelPath: string, distRelPath: string): string {
-  const roots = [
-    path.resolve(HERE, '../../node_modules/mdx-forge'),
-    path.resolve(HERE, '../../../mdx-forge'),
-  ];
-  for (const relPath of [srcRelPath, distRelPath]) {
-    for (const root of roots) {
-      const candidate = path.resolve(root, relPath);
-      if (fs.existsSync(candidate)) {
-        return candidate;
-      }
-    }
-  }
-  throw new Error(`could not resolve mdx-forge file: ${srcRelPath}`);
-}
 
 // extract a single quoted string literal value for the given object key
 function extractQuotedValue(source: string, key: string): string {
@@ -81,9 +62,9 @@ describe('code-block copy icon cross-repo parity', () => {
       'utf8'
     );
     const iconsSource = fs.readFileSync(
-      resolveFromMdxForge(
-        'src/internal/icons.ts',
-        'dist/esm/internal/icons.js'
+      path.resolve(
+        HERE,
+        '../../node_modules/mdx-forge/dist/esm/internal/icons.js'
       ),
       'utf8'
     );

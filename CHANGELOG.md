@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.9] - 2026-12-26
+
+### Fixed
+
+- Resolve local imports when the MDX file sits directly in the workspace root.
+- Open a static preview in Restricted Mode even when VS Code disables the MDX language extension.
+- Honor the framework shim setting on first render and when it changes. Rename `mdx-preview.framework.componentShims` to `mdx-preview.componentShims` to avoid a conflict with `mdx-preview.framework`. Preview still reads the old key when VS Code makes it available.
+
 ## [1.7.8] - 2026-12-18
 
 ### Fixed

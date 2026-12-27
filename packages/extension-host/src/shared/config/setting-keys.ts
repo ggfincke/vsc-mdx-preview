@@ -46,7 +46,7 @@ export interface SettingTypes {
   'tailwind.cacheTtlSeconds': number;
   'tailwind.compilationTimeout': number;
   framework: FrameworkSetting;
-  'framework.componentShims': boolean;
+  componentShims: boolean;
   'components.builtins': boolean;
   'components.unknownBehavior': UnknownBehaviorValue;
   'advanced.watcherDebounceMs': number;
@@ -86,7 +86,7 @@ export const SETTINGS = {
   USE_SUCRASE: 'build.useSucraseTranspiler' as const,
   TAILWIND_ENABLED: 'tailwind.enabled' as const,
   FRAMEWORK: 'framework' as const,
-  FRAMEWORK_SHIMS: 'framework.componentShims' as const,
+  FRAMEWORK_SHIMS: 'componentShims' as const,
   COMPONENTS_BUILTINS: 'components.builtins' as const,
   COMPONENTS_UNKNOWN_BEHAVIOR: 'components.unknownBehavior' as const,
   PLANTUML_SERVER: 'diagrams.plantUmlServer' as const,
@@ -130,6 +130,7 @@ type PreviewResourceSettingKey = Exclude<
   | typeof SETTINGS.WATCHER_DEBOUNCE_MS
   | typeof SETTINGS.OPEN_MDX_LINKS_IN_PREVIEW
   | typeof SETTINGS.FRAMEWORK
+  | typeof SETTINGS.FRAMEWORK_SHIMS
 >;
 
 // route every resource-scoped setting that changes compilation or presentation
@@ -155,7 +156,6 @@ export const PREVIEW_SETTING_ACTIONS = {
   [SETTINGS.AUTO_THEME]: 'runtime-push',
   [SETTINGS.PLANTUML_SERVER]: 'runtime-push',
   [SETTINGS.MERMAID_ICON_PACKS]: 'runtime-push',
-  [SETTINGS.FRAMEWORK_SHIMS]: 'recompile',
   [SETTINGS.COMPONENTS_BUILTINS]: 'recompile',
   [SETTINGS.COMPONENTS_UNKNOWN_BEHAVIOR]: 'recompile',
   [SETTINGS.SOURCE_LINE_HIGHLIGHT]: 'runtime-push',

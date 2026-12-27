@@ -207,6 +207,7 @@ function mockSafeState(): void {
 function mockTailwindEnabledConfig(): void {
   mockBuildEffectivePreviewConfig.mockReturnValue({
     enableScripts: true,
+    frameworkComponentShims: true,
     tailwind: {
       enabled: 'enabled',
       maxFileSizeBytes: 1024 * 1024,
