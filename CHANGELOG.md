@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-30
+
 ### Added
 
 - Choose how the preview looks with `mdx-preview.preview.previewStyle` or **MDX: Select Preview Style**: `soft-docs` (the new default), `editor-native`, or `quiet-reader`. Styles control shape and spacing, and work with any preview theme.
@@ -16,10 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Draw GitHub alerts, `:::` admonitions, and `<Callout>` components the same way in Safe and Trusted Mode, using the VS Code theme's colors.
 - Give highlighted code blocks the background of their code block theme, so dark code themes stay readable on a light page.
 - Cap the reading width and center the page. Nextra's full and raw layouts still use the whole panel.
+- Custom CSS still wins over the preview style, but rules for callouts, tabs, and cards now need a more specific selector. See `docs/configuration.md` for an example.
+- Update to mdx-forge 0.12.0, refresh other dependencies, and drop unused ones.
 
 ### Deprecated
 
 - `mdx-preview.preview.shimSideRail` no longer has an effect, because no preview style draws side rails.
+
+### Fixed
+
+- Keep words after a colon in prose, such as `10:30` and `localhost:3000`.
+- Style admonitions nested inside other admonitions, and stop a nested `Details` from opening or closing its parent.
+- Give callouts and alerts their real source line, so scroll sync and click-to-source don't jump to the top of the file.
+- Render Safe Mode diagrams whose source contains arrows, and copy code that contains HTML comments.
+- Keep list numbers, table alignment, open `<details>`, and `<Callout>` styling in Safe Mode.
+- Insert valid tags and alerts from completions, without a doubled `<` or a leftover closing bracket.
+- Follow a source file that was closed and reopened while its preview stayed open.
+- Give the zoom shortcuts back to VS Code when a focused preview closes.
+- Load npm packages that ship minified ES modules, and packages that only export an `import` entry when a JSX component uses them.
+- Resolve Sass package stylesheets without a file extension, such as `bootstrap/scss/bootstrap`.
+- Draw Mermaid icon packs again. Icons with gradients now use a solid color.
 
 ## [1.7.9] - 2026-12-26
 

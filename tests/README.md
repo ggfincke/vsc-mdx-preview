@@ -62,7 +62,7 @@ npm run test:watch
 Run on Linux with an active Wayland or X11 display (headless Sway works), `unzip`, the repo's Node/npm toolchain, and VS Code Desktop. The runner defaults to `/usr/share/code/code`. Set `VSCODE_EXECUTABLE` to the absolute desktop binary path for another installation. Use a trusted, locally built VSIX.
 
 ```bash
-npm run test:vsix -- ./vsc-mdx-preview-1.7.9.vsix
+npm run test:vsix -- ./vsc-mdx-preview-1.8.0.vsix
 ```
 
 Each case unpacks the supplied VSIX and a small test driver into a fresh extensions directory without `unifiedjs.vscode-mdx`. The runner creates a disposable profile and workspace under `.vscode-test/`, opens the preview through VS Code, and reads its rendered webview through an ephemeral loopback DevTools port. Each window gets 45 seconds to render. The runner closes the windows and removes the temporary files.
