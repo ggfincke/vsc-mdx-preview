@@ -471,6 +471,9 @@ body.scrollBeyondLastLine .markdown-body {
 
 .markdown-body th {
   font-weight: 700;
+}
+
+.markdown-body th:not([align]) {
   text-align: left;
 }
 

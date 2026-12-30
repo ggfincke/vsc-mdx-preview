@@ -469,8 +469,27 @@ export class Preview {
     );
   }
 
+  // a closed TextDocument keeps its last text, so follow the live one instead
+  private async adoptLiveDocument(): Promise<void> {
+    const closedDoc = this.doc;
+    if (closedDoc.uri.scheme !== 'file') {
+      return;
+    }
+    try {
+      const liveDoc = await vscode.workspace.openTextDocument(closedDoc.uri);
+      if (this.doc === closedDoc) {
+        this.setDoc(liveDoc);
+      }
+    } catch (error) {
+      log.debug('Previewed file is no longer readable', error);
+    }
+  }
+
   // update webview w/ current document content (force bypasses version tracking)
   async updateWebview(force = false): Promise<void> {
+    if (!this.disposed && this.doc.isClosed) {
+      await this.adoptLiveDocument();
+    }
     if (this.disposed) {
       return;
     }

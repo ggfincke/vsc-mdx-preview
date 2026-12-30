@@ -122,7 +122,10 @@ function buildGenericComponentItems(): vscode.CompletionItem[] {
       snippet.name,
       vscode.CompletionItemKind.Class
     );
-    item.insertText = new vscode.SnippetString(snippet.template);
+    // the "<" that opened this completion is already in the document
+    item.insertText = new vscode.SnippetString(
+      snippet.template.replace(/^</, '')
+    );
     item.documentation = new vscode.MarkdownString(snippet.doc);
     item.detail = `${EXTENSION_DISPLAY_NAME} - Generic`;
     item.sortText = `0_${snippet.name}`;
@@ -252,6 +255,33 @@ function buildFrontmatterCompletions(): vscode.CompletionItem[] {
   });
 }
 
+// the MDX language extension auto-closes "<" & "[", but these snippets bring
+// their own closer, so replace the generated one instead of leaving it behind
+function replaceAutoClosedBracket(
+  items: vscode.CompletionItem[],
+  document: vscode.TextDocument,
+  position: vscode.Position,
+  closer: string
+): vscode.CompletionItem[] {
+  const line = document.lineAt(position.line).text;
+  if (line[position.character] !== closer) {
+    return items;
+  }
+
+  const typedName = /[a-zA-Z]*$/.exec(line.slice(0, position.character))![0];
+  const range = new vscode.Range(
+    position.line,
+    position.character - typedName.length,
+    position.line,
+    position.character + 1
+  );
+  return items.map((item) =>
+    Object.assign(new vscode.CompletionItem(item.label, item.kind), item, {
+      range,
+    })
+  );
+}
+
 // cached static completion items (built once, reused across calls)
 const cachedDirectiveItems = buildDirectiveCompletions();
 const cachedAlertItems = buildGitHubAlertCompletions();
@@ -271,11 +301,21 @@ export class MDXCompletionProvider implements vscode.CompletionItemProvider {
 
     switch (context) {
       case 'jsx-tag':
-        return buildComponentCompletions(document);
+        return replaceAutoClosedBracket(
+          buildComponentCompletions(document),
+          document,
+          position,
+          '>'
+        );
       case 'directive':
         return cachedDirectiveItems;
       case 'github-alert':
-        return cachedAlertItems;
+        return replaceAutoClosedBracket(
+          cachedAlertItems,
+          document,
+          position,
+          ']'
+        );
       case 'frontmatter':
         return cachedFrontmatterItems;
       case 'none':

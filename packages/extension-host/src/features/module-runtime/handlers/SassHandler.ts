@@ -1,6 +1,7 @@
 // packages/extension-host/src/features/module-runtime/handlers/SassHandler.ts
 // handler for SASS/SCSS files - compile to CSS using workspace's sass package
 
+import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -134,6 +135,38 @@ function collectSassWatchFiles(
   return [...watchFiles.values()];
 }
 
+// resolve a package stylesheet URL, leaving partials, extensions, & index files to Sass
+function findPackageStylesheet(url: string, containingDir: string): URL | null {
+  try {
+    const resolved = getBrowserResolver().resolveSync({}, containingDir, url);
+    // NUL marks an escaped `#`, which the directory walk below handles
+    if (
+      resolved &&
+      !resolved.includes('\0') &&
+      /\.(?:css|scss|sass)$/i.test(resolved)
+    ) {
+      // pathToFileURL handles Windows drive letters & special chars
+      return pathToFileURL(resolved);
+    }
+  } catch {
+    // extensionless & partial names are not JavaScript modules
+  }
+
+  const packageName = url.split('/', url.startsWith('@') ? 2 : 1).join('/');
+  let currentDir = containingDir;
+  for (;;) {
+    const modulesDir = path.join(currentDir, 'node_modules');
+    if (fs.existsSync(path.join(modulesDir, packageName))) {
+      return pathToFileURL(path.join(modulesDir, url));
+    }
+    const parentDir = path.dirname(currentDir);
+    if (parentDir === currentDir) {
+      return null;
+    }
+    currentDir = parentDir;
+  }
+}
+
 // handler for .scss & .sass files - compile SASS/SCSS to CSS using workspace's sass
 export class SassHandler implements FileTypeHandler {
   extensions = [...SASS_EXTENSIONS];
@@ -166,7 +199,6 @@ export class SassHandler implements FileTypeHandler {
 
     // compile the selected live source while retaining the file import base
     try {
-      const browserResolver = getBrowserResolver();
       const entryUrl = pathToFileURL(fsPath);
 
       const result: CompileResult = await sass.compileStringAsync(code, {
@@ -175,18 +207,8 @@ export class SassHandler implements FileTypeHandler {
           path.extname(fsPath).toLowerCase() === '.sass' ? 'indented' : 'scss',
         importers: [
           {
-            findFileUrl: (url: string) => {
-              const resolved = browserResolver.resolveSync(
-                {},
-                path.dirname(fsPath),
-                url
-              );
-              if (resolved === false || resolved === undefined) {
-                return null;
-              }
-              // pathToFileURL handles Windows drive letters & special chars
-              return pathToFileURL(resolved);
-            },
+            findFileUrl: (url: string) =>
+              findPackageStylesheet(url, path.dirname(fsPath)),
           },
         ],
       });

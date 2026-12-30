@@ -49,6 +49,21 @@ export async function extractImportSpecifiers(code: string): Promise<string[]> {
   return [...new Set(dependencies.map(({ specifier }) => specifier))];
 }
 
+// detect static ESM syntax w/ the lexer so minified `import{a}from"b"` counts
+export async function hasStaticModuleSyntax(code: string): Promise<boolean> {
+  if (!IMPORT_PATTERN.test(code)) {
+    return false;
+  }
+
+  await initLexer();
+  try {
+    const [imports, exports] = parseImports(code);
+    return exports.length > 0 || imports.some((imported) => imported.d === -1);
+  } catch {
+    return false;
+  }
+}
+
 export function createImportRuntimeRequest(specifier: string): string {
   return `${IMPORT_RUNTIME_PREFIX}${specifier}`;
 }
@@ -106,9 +121,71 @@ export async function rewriteImportRuntimeRequests(
     }
     return code;
   } catch (error: unknown) {
+    // es-module-lexer cannot tokenize JSX, so locate its imports w/ Babel instead
+    log.debug(`Import lexer failed, using AST: ${extractErrorMessage(error)}`);
+    return rewriteImportRuntimeRequestsFromAst(code);
+  }
+}
+
+async function rewriteImportRuntimeRequestsFromAst(
+  code: string
+): Promise<string> {
+  const { transformAsync } = await getBabelParser();
+  const sources: { start: number; end: number; value: string }[] = [];
+  const collect = (source: unknown): void => {
+    if (
+      isBabelNode(source) &&
+      source.type === 'StringLiteral' &&
+      typeof source.value === 'string' &&
+      typeof source.start === 'number' &&
+      typeof source.end === 'number' &&
+      !source.value.startsWith(IMPORT_RUNTIME_PREFIX)
+    ) {
+      sources.push({
+        start: source.start,
+        end: source.end,
+        value: source.value,
+      });
+    }
+  };
+
+  try {
+    await transformAsync(code, {
+      ast: false,
+      code: false,
+      babelrc: false,
+      configFile: false,
+      sourceType: 'module',
+      parserOpts: { plugins: ['jsx', 'exportDefaultFrom'] },
+      plugins: [
+        () => ({
+          visitor: {
+            ImportDeclaration: ({ node }) => collect(node.source),
+            ExportAllDeclaration: ({ node }) => collect(node.source),
+            ExportNamedDeclaration: ({ node }) => collect(node.source),
+            ImportExpression: ({ node }) => collect(node.source),
+            CallExpression: ({ node }) => {
+              if (node.callee.type === 'Import') {
+                collect(node.arguments[0]);
+              }
+            },
+          },
+        }),
+      ],
+    });
+  } catch (error: unknown) {
     log.debug(`Import rewrite skipped: ${extractErrorMessage(error)}`);
     return code;
   }
+
+  sources.sort((left, right) => right.start - left.start);
+  for (const { start, end, value } of sources) {
+    code =
+      code.slice(0, start) +
+      JSON.stringify(createImportRuntimeRequest(value)) +
+      code.slice(end);
+  }
+  return code;
 }
 
 export async function protectComputedDynamicImports(
@@ -269,6 +346,7 @@ function dedupeLocatedDependencies(
 interface BabelNode {
   type: string;
   start?: number | null;
+  end?: number | null;
   [key: string]: unknown;
 }
 

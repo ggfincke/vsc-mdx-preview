@@ -107,6 +107,12 @@ export async function createOrShowPanel(
       () => {
         log.debug('Panel disposed');
         preview.active = false;
+        // a closed panel never reports an inactive view state
+        vscode.commands.executeCommand(
+          'setContext',
+          MDX_PREVIEW_FOCUS_CONTEXT_KEY,
+          false
+        );
         getOutlineProvider()?.clear();
         dispose();
         // tear down watchers & release the instance; reopen builds a fresh Preview
@@ -140,6 +146,8 @@ export async function createOrShowPanel(
       log.debug('Different doc, reinitializing handshake');
       // reinitialize handshake since we're resetting the webview HTML
       preview.initWebviewHandshakePromise();
+      // replacement HTML starts empty, so an equal version must render again
+      preview.resetRenderedVersion();
       panel.title = previewTitle;
       setPanelHTMLFromPreview(preview);
       manager.setPanelDoc(preview.doc);

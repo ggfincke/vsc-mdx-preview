@@ -71,6 +71,8 @@ export const RENDERED_CONTENT_PURIFY_CONFIG: Config = {
     'summary',
     'figure',
     'figcaption',
+    // Safe Mode callout wrapper
+    'aside',
     // KaTeX math elements
     'math',
     'semantics',
@@ -144,6 +146,10 @@ export const RENDERED_CONTENT_PURIFY_CONFIG: Config = {
     'colspan',
     'rowspan',
     'scope',
+    // ordered-list numbering, table column alignment & expanded details
+    'start',
+    'align',
+    'open',
     'loading',
     'decoding',
     // KaTeX math attributes
