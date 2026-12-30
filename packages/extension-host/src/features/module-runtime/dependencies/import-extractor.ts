@@ -49,6 +49,21 @@ export async function extractImportSpecifiers(code: string): Promise<string[]> {
   return [...new Set(dependencies.map(({ specifier }) => specifier))];
 }
 
+// detect static ESM syntax w/ the lexer so minified `import{a}from"b"` counts
+export async function hasStaticModuleSyntax(code: string): Promise<boolean> {
+  if (!IMPORT_PATTERN.test(code)) {
+    return false;
+  }
+
+  await initLexer();
+  try {
+    const [imports, exports] = parseImports(code);
+    return exports.length > 0 || imports.some((imported) => imported.d === -1);
+  } catch {
+    return false;
+  }
+}
+
 export function createImportRuntimeRequest(specifier: string): string {
   return `${IMPORT_RUNTIME_PREFIX}${specifier}`;
 }
