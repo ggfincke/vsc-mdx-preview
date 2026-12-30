@@ -264,6 +264,7 @@ export class PreviewWebviewBridge implements CssNotifier {
     const previousTheme = previous as WebviewThemeState;
     const nextTheme = next as WebviewThemeState;
     return (
+      previousTheme.previewStyle === nextTheme.previewStyle &&
       previousTheme.previewTheme === nextTheme.previewTheme &&
       previousTheme.codeBlockTheme === nextTheme.codeBlockTheme &&
       previousTheme.mermaidTheme === nextTheme.mermaidTheme &&

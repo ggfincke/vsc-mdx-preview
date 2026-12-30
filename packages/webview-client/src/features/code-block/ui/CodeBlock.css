@@ -8,37 +8,6 @@
   overflow: hidden;
 }
 
-/* Code block border for MPE themes - creates card-like appearance */
-[data-mpe-theme-active='true'] .mdx-preview-codeblock {
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  border-radius: 6px;
-}
-
-/* Lighter border for light themes */
-[data-mpe-preview-theme*='light']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock,
-[data-mpe-preview-theme='github-light']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock,
-[data-mpe-preview-theme='gothic']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock,
-[data-mpe-preview-theme='medium']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock,
-[data-mpe-preview-theme='newsprint']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock,
-[data-mpe-preview-theme='vue']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock,
-[data-mpe-preview-theme='none']
-  [data-mpe-theme-active='true']
-  .mdx-preview-codeblock {
-  border: 1px solid rgba(0, 0, 0, 0.15);
-}
-
 /* Title bar (optional) */
 .mdx-preview-codeblock-title {
   padding: 8px 16px;
@@ -195,15 +164,15 @@
 /* Line highlighting */
 .mdx-preview-codeblock-shiki .line.highlighted {
   display: block;
-  margin: 0 -16px;
-  padding: 0 16px;
+  margin: 0 calc(-1 * var(--mdx-code-inset, 16px));
+  padding: 0 var(--mdx-code-inset, 16px);
   background: var(
     --vscode-editor-lineHighlightBackground,
     rgba(255, 255, 0, 0.1)
   );
   border-left: 3px solid
     var(--vscode-editor-lineHighlightBorder, rgba(255, 255, 0, 0.4));
-  padding-left: 13px;
+  padding-left: calc(var(--mdx-code-inset, 16px) - 3px);
 }
 
 /* Only use block display for line numbers & highlighting */
@@ -223,8 +192,8 @@
 .mdx-preview-codeblock-shiki[data-language='diff'] .line.diff-remove::before {
   content: '';
   position: absolute;
-  left: -16px;
-  right: -16px;
+  left: calc(-1 * var(--mdx-code-inset, 16px));
+  right: calc(-1 * var(--mdx-code-inset, 16px));
   top: 0;
   bottom: 0;
   z-index: -1;

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Choose how the preview looks with `mdx-preview.preview.previewStyle` or **MDX: Select Preview Style**: `soft-docs` (the new default), `editor-native`, or `quiet-reader`. Styles control shape and spacing, and work with any preview theme.
+
+### Changed
+
+- Draw GitHub alerts, `:::` admonitions, and `<Callout>` components the same way in Safe and Trusted Mode, using the VS Code theme's colors.
+- Give highlighted code blocks the background of their code block theme, so dark code themes stay readable on a light page.
+- Cap the reading width and center the page. Nextra's full and raw layouts still use the whole panel.
+
+### Deprecated
+
+- `mdx-preview.preview.shimSideRail` no longer has an effect, because no preview style draws side rails.
+
 ## [1.7.9] - 2026-12-26
 
 ### Fixed

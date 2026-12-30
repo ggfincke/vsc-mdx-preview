@@ -1,0 +1,115 @@
+/* packages/webview-client/src/features/theme/styles/quiet-reader.css */
+/* quiet reader page: large type, narrow measure & rules instead of boxes */
+
+.mdx-preview-container {
+  --mdx-page-measure: 640px;
+  --mdx-code-inset: 20px;
+}
+
+.markdown-body {
+  font-size: var(--vscode-markdown-font-size, var(--markdown-font-size, 17px));
+  line-height: var(
+    --vscode-markdown-line-height,
+    var(--markdown-line-height, 1.7)
+  );
+}
+
+.markdown-body h1 {
+  margin-bottom: 0.55em;
+  padding: 0;
+  font-size: 2.35em;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+
+.markdown-body h2 {
+  margin: 2.3em 0 0.55em;
+  padding: 0;
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: -0.016em;
+}
+
+.markdown-body h3 {
+  margin: 2em 0 0.6em;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.markdown-body p {
+  margin-bottom: 1.15em;
+}
+
+.markdown-body hr {
+  width: 72px;
+  margin: 3.2em auto;
+  background-color: var(--look-rule);
+}
+
+/* component links carry a class & keep their own look */
+.markdown-body a:where([href]:not([class])) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--look-link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.markdown-body :not(pre) > code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.88em;
+}
+
+.markdown-body table {
+  font-size: 0.92em;
+}
+
+.markdown-body table :is(th, td) {
+  padding: 9px 26px 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--look-line);
+}
+
+.markdown-body table th {
+  border-bottom-color: currentColor;
+  background: none;
+  font-weight: 700;
+}
+
+.markdown-body blockquote {
+  margin: 2em 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--look-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--look-dim);
+  font-size: 1.05em;
+}
+
+.mdx-preview-codeblock {
+  margin: 1.4em 0;
+  border-radius: 6px;
+}
+
+.mdx-preview-container .mdx-preview-codeblock {
+  border: 0;
+}
+
+.mdx-preview-codeblock-shiki pre {
+  line-height: 1.6;
+}
+
+.mdx-preview-codeblock-title {
+  padding: 0 0 7px;
+  border: 0;
+  background: none;
+}
+
+@media (max-width: 480px) {
+  .markdown-body h1 {
+    font-size: 2em;
+  }
+}

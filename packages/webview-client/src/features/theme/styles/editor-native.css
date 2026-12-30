@@ -1,0 +1,60 @@
+/* packages/webview-client/src/features/theme/styles/editor-native.css */
+/* editor native page: compact type & square panels at VS Code's text size */
+
+.mdx-preview-container {
+  --mdx-page-measure: 860px;
+  --mdx-code-inset: 14px;
+}
+
+.markdown-body {
+  line-height: var(
+    --vscode-markdown-line-height,
+    var(--markdown-line-height, 1.6)
+  );
+}
+
+.markdown-body h1 {
+  margin-bottom: 0.6em;
+  padding: 0;
+  font-size: 1.85em;
+}
+
+.markdown-body h2 {
+  margin: 1.8em 0 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--look-line);
+  font-size: 1.4em;
+}
+
+.markdown-body h3 {
+  margin: 1.6em 0 0.6em;
+  font-size: 1.15em;
+}
+
+.markdown-body hr {
+  margin: 24px 0;
+}
+
+.markdown-body table :is(th, td) {
+  padding: 6px 12px;
+  border: 1px solid var(--look-line);
+}
+
+.markdown-body table th {
+  background: var(--look-soft);
+}
+
+.markdown-body blockquote {
+  padding: 6px 14px;
+  border-left-width: 3px;
+}
+
+.mdx-preview-codeblock {
+  border-radius: 4px;
+}
+
+.mdx-preview-codeblock-title {
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.93em;
+}

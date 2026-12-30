@@ -310,94 +310,8 @@ body.scrollBeyondLastLine .markdown-body {
   --mdx-source-line-offset: -14px;
   --mdx-source-line-color: var(
     --mdx-source-line-force-color,
-    var(--mdx-shim-source-line-color, var(--mdx-source-line-base-color))
+    var(--look-accent, var(--mdx-source-line-base-color))
   );
-}
-
-.highlight-line.mdx-safe-callout,
-.highlight-line.mdx-preview-starlight-aside,
-.highlight-line[data-callout-type] {
-  --mdx-shim-source-line-color: var(
-    --callout-color,
-    var(--aside-color, var(--vscode-editorInfo-foreground, #95c258))
-  );
-}
-
-.highlight-line.mdx-preview-admonition {
-  --mdx-shim-source-line-color: var(
-    --admonition-color,
-    var(--vscode-editorInfo-foreground, #95c258)
-  );
-}
-
-.highlight-line.github-alert {
-  --mdx-shim-source-line-color: var(--vscode-editorInfo-foreground, #3794ff);
-}
-
-.highlight-line.github-alert-note {
-  --mdx-shim-source-line-color: var(--vscode-editorInfo-foreground, #3794ff);
-}
-
-.highlight-line.github-alert-tip {
-  --mdx-shim-source-line-color: var(--vscode-testing-iconPassed, #73c991);
-}
-
-.highlight-line.github-alert-important {
-  --mdx-shim-source-line-color: #9d4edd;
-}
-
-.highlight-line.github-alert-warning {
-  --mdx-shim-source-line-color: var(--vscode-editorWarning-foreground, #cca700);
-}
-
-.highlight-line.github-alert-caution {
-  --mdx-shim-source-line-color: var(--vscode-errorForeground, #f48771);
-}
-
-.highlight-line.mdx-preview-nextra-callout-default {
-  --mdx-shim-source-line-color: #22c55e;
-}
-
-.highlight-line.mdx-preview-nextra-callout-info {
-  --mdx-shim-source-line-color: #3b82f6;
-}
-
-.highlight-line.mdx-preview-nextra-callout-warning {
-  --mdx-shim-source-line-color: #f59e0b;
-}
-
-.highlight-line.mdx-preview-nextra-callout-error {
-  --mdx-shim-source-line-color: #ef4444;
-}
-
-.highlight-line.mdx-preview-nextra-callout-important {
-  --mdx-shim-source-line-color: #a855f7;
-}
-
-/* optional shim side rails to avoid double-line appearance with hover highlights */
-.mdx-preview-container[data-shim-side-rail='off']
-  :is(
-    .github-alert,
-    .mdx-safe-callout,
-    .mdx-preview-admonition,
-    .mdx-preview-starlight-aside,
-    [data-callout-type]
-  ) {
-  border-left-color: transparent;
-  border-inline-start-color: transparent;
-}
-
-.mdx-preview-container[data-shim-side-rail='off']
-  .highlight-line:is(
-    .github-alert,
-    .mdx-safe-callout,
-    .mdx-preview-admonition,
-    .mdx-preview-starlight-aside,
-    [data-callout-type],
-    .mdx-preview-nextra-callout,
-    .mdx-preview-nextra-callout-wrapper
-  ) {
-  --mdx-source-line-offset: -10px;
 }
 
 .markdown-body ul ul:first-child,
@@ -560,57 +474,6 @@ body.scrollBeyondLastLine .markdown-body {
   text-align: left;
 }
 
-/* Consolidated no-theme polished grid style */
-.mdx-preview-container:not([data-mpe-theme-active='true'])
-  .markdown-body
-  table {
-  margin: 0.45em 0 1.05em;
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-.mdx-preview-container:not([data-mpe-theme-active='true'])
-  .markdown-body
-  thead
-  th {
-  font-weight: 750;
-  letter-spacing: 0.01em;
-  color: var(--vscode-editor-foreground, inherit);
-  background-color: var(
-    --vscode-editorGroupHeader-tabsBackground,
-    rgba(127, 127, 127, 0.08)
-  );
-  border-color: var(--vscode-panel-border, rgba(127, 127, 127, 0.55));
-  border-bottom-width: 2px;
-}
-
-.mdx-preview-container:not([data-mpe-theme-active='true'])
-  .markdown-body
-  tbody
-  td {
-  border-color: var(--vscode-panel-border, rgba(127, 127, 127, 0.42));
-}
-
-.mdx-preview-container:not([data-mpe-theme-active='true'])
-  .markdown-body
-  tbody
-  > tr:nth-child(2n) {
-  background-color: var(
-    --vscode-editorInlayHint-background,
-    rgba(127, 127, 127, 0.1)
-  );
-}
-
-.mdx-preview-container:not([data-mpe-theme-active='true'])
-  .markdown-body
-  tbody
-  > tr:hover {
-  background-color: var(
-    --vscode-list-hoverBackground,
-    rgba(127, 127, 127, 0.14)
-  );
-}
-
 /* Blockquote */
 .markdown-body blockquote {
   margin: 16px 0;
@@ -721,27 +584,8 @@ body.wordWrap .markdown-body pre {
     var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
 }
 
-/* Theme-specific table borders */
 .vscode-high-contrast .markdown-body h1 {
   border-color: rgb(0, 0, 0);
-}
-
-.vscode-light .markdown-body th {
-  border-color: var(--vscode-panel-border, rgba(0, 0, 0, 0.69));
-}
-
-.vscode-dark .markdown-body th {
-  border-color: var(--vscode-panel-border, rgba(255, 255, 255, 0.69));
-}
-
-.vscode-light .markdown-body hr,
-.vscode-light .markdown-body td {
-  border-color: var(--vscode-panel-border, rgba(0, 0, 0, 0.18));
-}
-
-.vscode-dark .markdown-body hr,
-.vscode-dark .markdown-body td {
-  border-color: var(--vscode-panel-border, rgba(255, 255, 255, 0.18));
 }
 
 /* Print styles */
@@ -802,86 +646,6 @@ body.wordWrap .markdown-body pre {
 
 .markdown-body .anchor-link:hover {
   text-decoration: underline;
-}
-
-/* Phase 3.4: GitHub-style alerts/callouts (Material Design) */
-.github-alert {
-  padding: 12px 16px;
-  margin: 16px 0;
-  border-left: 0.4rem solid;
-  border-radius: 0.2rem;
-  background: var(--vscode-textBlockQuote-background, rgba(127, 127, 127, 0.1));
-  box-shadow:
-    0 2px 2px 0 rgba(0, 0, 0, 0.14),
-    0 1px 5px 0 rgba(0, 0, 0, 0.12),
-    0 3px 1px -2px rgba(0, 0, 0, 0.2);
-}
-
-.github-alert-note {
-  border-left-color: var(--vscode-editorInfo-foreground, #3794ff);
-}
-
-.github-alert-note .github-alert-title {
-  color: var(--vscode-editorInfo-foreground, #3794ff);
-}
-
-.github-alert-tip {
-  border-left-color: var(--vscode-testing-iconPassed, #73c991);
-}
-
-.github-alert-tip .github-alert-title {
-  color: var(--vscode-testing-iconPassed, #73c991);
-}
-
-.github-alert-important {
-  border-left-color: #9d4edd;
-}
-
-.github-alert-important .github-alert-title {
-  color: #9d4edd;
-}
-
-.github-alert-warning {
-  border-left-color: var(--vscode-editorWarning-foreground, #cca700);
-}
-
-.github-alert-warning .github-alert-title {
-  color: var(--vscode-editorWarning-foreground, #cca700);
-}
-
-.github-alert-caution {
-  border-left-color: var(--vscode-errorForeground, #f48771);
-}
-
-.github-alert-caution .github-alert-title {
-  color: var(--vscode-errorForeground, #f48771);
-}
-
-.github-alert-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  margin: 0 0 8px 0;
-  font-size: 14px;
-}
-
-.github-alert-title svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.github-alert-content {
-  margin: 0;
-}
-
-.github-alert-content p {
-  margin: 0;
-}
-
-.github-alert-content p + p {
-  margin-top: 8px;
 }
 
 /* MPE Theme Styles - when active, let injected theme CSS control content styling */

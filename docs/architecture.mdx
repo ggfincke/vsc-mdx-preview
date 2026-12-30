@@ -1155,13 +1155,14 @@ flowchart LR
 | `mdx-preview.preview.enableScripts`            | boolean | false       | Enable Trusted Mode              |
 | `mdx-preview.preview.updateMode`               | string  | "onType"    | When to update preview           |
 | `mdx-preview.preview.debounceDelay`            | number  | 300         | Debounce delay (ms)              |
+| `mdx-preview.preview.previewStyle`             | string  | "soft-docs" | Preview shape & spacing          |
 | `mdx-preview.preview.previewTheme`             | string  | "none"      | Preview theme                    |
 | `mdx-preview.preview.codeBlockTheme`           | string  | "auto"      | Code block theme                 |
 | `mdx-preview.preview.autoTheme`                | boolean | true        | Auto light/dark switching        |
 | `mdx-preview.preview.sourceLineHighlight`      | boolean | true        | Hover highlight by source line   |
 | `mdx-preview.preview.sourceLineHighlightColor` | string  | "dependent" | Source-line highlight color mode |
 | `mdx-preview.preview.scrollSync`               | string  | "off"       | Source-line scroll sync mode     |
-| `mdx-preview.preview.shimSideRail`             | boolean | true        | Framework shim side rail         |
+| `mdx-preview.preview.shimSideRail`             | boolean | true        | Deprecated, has no effect        |
 | `mdx-preview.framework`                        | string  | "auto"      | MDX framework                    |
 | `mdx-preview.tailwind.enabled`                 | string  | "auto"      | Tailwind processing              |
 | `mdx-preview.build.useSucraseTranspiler`       | boolean | false       | Use Sucrase over Babel           |
@@ -1265,7 +1266,7 @@ sequenceDiagram
 
 ## Commands
 
-The extension currently contributes 20 VS Code commands organized by category.
+The extension currently contributes 21 VS Code commands organized by category.
 
 ### Preview Commands
 
@@ -1294,6 +1295,7 @@ The extension currently contributes 20 VS Code commands organized by category.
 
 | Command ID                                            | Description                        |
 | ----------------------------------------------------- | ---------------------------------- |
+| `mdx-preview.commands.selectPreviewStyle`             | Select preview style from list     |
 | `mdx-preview.commands.selectPreviewTheme`             | Select preview theme from list     |
 | `mdx-preview.commands.selectCodeBlockTheme`           | Select code block theme from list  |
 | `mdx-preview.commands.selectMermaidTheme`             | Select Mermaid diagram theme       |

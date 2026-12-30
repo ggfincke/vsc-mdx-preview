@@ -14,6 +14,7 @@ export interface StyleInjectorOptions {
 export const STYLE_IDS = {
   PREVIEW_THEME: 'mpe-preview-theme',
   CODE_BLOCK_THEME: 'mpe-code-block-theme',
+  PREVIEW_STYLE: 'mdx-preview-style',
   CUSTOM_CSS: 'mdx-preview-custom-css',
   SAFE_MODE: 'mdx-safe-mode-styles',
   TAILWIND_CSS: 'mdx-preview-tailwind-css',

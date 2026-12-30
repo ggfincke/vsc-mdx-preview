@@ -2,8 +2,13 @@
 // theme CSS loading & injection for preview & code blocks
 
 import { previewThemes, codeBlockThemes } from '../data';
+import { previewStyles } from '../styles';
 import { StyleInjector, STYLE_IDS } from '../../../shared/utils/StyleInjector';
-import type { CodeBlockTheme, PreviewTheme } from '@mdx-preview/contracts';
+import type {
+  CodeBlockTheme,
+  PreviewStyleValue,
+  PreviewTheme,
+} from '@mdx-preview/contracts';
 
 // inject preview theme CSS into the document
 export function injectPreviewTheme(theme: PreviewTheme): void {
@@ -13,6 +18,12 @@ export function injectPreviewTheme(theme: PreviewTheme): void {
   StyleInjector.inject(STYLE_IDS.PREVIEW_THEME, css || '', {
     dataAttribute: { name: 'data-mpe-preview-theme', value: theme },
   });
+}
+
+// inject preview style CSS into the document
+// * must follow the preview theme so shape rules win ties, & precede custom CSS
+export function injectPreviewStyle(style: PreviewStyleValue): void {
+  StyleInjector.inject(STYLE_IDS.PREVIEW_STYLE, previewStyles[style]);
 }
 
 // inject code block theme CSS into the document

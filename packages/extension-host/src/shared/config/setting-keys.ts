@@ -5,6 +5,7 @@ import {
   type FrameworkSetting,
   type MermaidIconPackSetting,
   type PreviewScrollSyncValue,
+  type PreviewStyleValue,
   type SecurityPolicyValue,
   type SourceLineHighlightColorValue,
   type TailwindEnabledValue,
@@ -28,6 +29,7 @@ export interface SettingTypes {
   'preview.useWhiteBackground': boolean;
   'preview.customCss': string;
   'preview.mdx.customLayoutFilePath': string;
+  'preview.previewStyle': PreviewStyleValue;
   'preview.previewTheme': string;
   'preview.codeBlockTheme': string;
   'preview.mermaidTheme': string;
@@ -71,6 +73,7 @@ export const SETTINGS = {
   SECURITY: 'preview.security' as const,
   UPDATE_MODE: 'preview.updateMode' as const,
   DEBOUNCE_DELAY: 'preview.debounceDelay' as const,
+  PREVIEW_STYLE: 'preview.previewStyle' as const,
   PREVIEW_THEME: 'preview.previewTheme' as const,
   CODE_BLOCK_THEME: 'preview.codeBlockTheme' as const,
   MERMAID_THEME: 'preview.mermaidTheme' as const,
@@ -103,6 +106,7 @@ export const SETTINGS = {
 
 // key groups for common subscription patterns
 export const THEME_KEYS: readonly SettingKey[] = [
+  SETTINGS.PREVIEW_STYLE,
   SETTINGS.PREVIEW_THEME,
   SETTINGS.CODE_BLOCK_THEME,
   SETTINGS.MERMAID_THEME,
@@ -150,6 +154,7 @@ export const PREVIEW_SETTING_ACTIONS = {
   [SETTINGS.TAILWIND_CACHE_MAX_ENTRIES]: 'recompile',
   [SETTINGS.TAILWIND_CACHE_TTL]: 'recompile',
   [SETTINGS.TAILWIND_COMPILATION_TIMEOUT]: 'recompile',
+  [SETTINGS.PREVIEW_STYLE]: 'runtime-push',
   [SETTINGS.PREVIEW_THEME]: 'runtime-push',
   [SETTINGS.CODE_BLOCK_THEME]: 'runtime-push',
   [SETTINGS.MERMAID_THEME]: 'runtime-push',

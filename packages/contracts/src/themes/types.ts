@@ -1,6 +1,8 @@
 // packages/contracts/src/themes/types.ts
 // shared theme type definitions for extension & webview packages
 
+import type { PreviewStyleValue } from '../config/enums';
+
 // canonical theme arrays; data.ts re-exports them for consumers
 export const PREVIEW_THEMES = [
   'github-light',
@@ -103,6 +105,7 @@ export interface ResolvedMermaidIconPack {
 
 // theme state sent from extension to webview
 export interface WebviewThemeState {
+  previewStyle: PreviewStyleValue;
   previewTheme: PreviewTheme;
   codeBlockTheme: CodeBlockTheme;
   mermaidTheme: MermaidTheme;

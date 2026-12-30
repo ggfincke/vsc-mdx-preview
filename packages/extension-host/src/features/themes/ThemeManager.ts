@@ -68,6 +68,7 @@ export class ThemeManager extends WithSubscribers<
   getThemeConfiguration(docUri?: vscode.Uri): ThemeConfiguration {
     const configManager = getConfigManager();
     return {
+      previewStyle: configManager.get(SETTINGS.PREVIEW_STYLE, docUri),
       previewTheme: configManager.get(
         SETTINGS.PREVIEW_THEME,
         docUri
@@ -146,6 +147,7 @@ export class ThemeManager extends WithSubscribers<
     );
 
     return {
+      previewStyle: config.previewStyle,
       previewTheme: effectivePreviewTheme,
       codeBlockTheme: effectiveCodeBlockTheme,
       mermaidTheme: config.mermaidTheme,

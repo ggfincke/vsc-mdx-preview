@@ -9,6 +9,7 @@ export {
   UPDATE_MODE_VALUES,
   SECURITY_POLICY_VALUES,
   SOURCE_LINE_HIGHLIGHT_COLOR_VALUES,
+  PREVIEW_STYLE_VALUES,
   PREVIEW_SCROLL_SYNC_VALUES,
   isEditorToPreviewMode,
   isPreviewToEditorMode,
@@ -17,6 +18,7 @@ export {
   type UpdateModeValue,
   type SecurityPolicyValue,
   type SourceLineHighlightColorValue,
+  type PreviewStyleValue,
   type PreviewScrollSyncValue,
 } from './enums';
 
@@ -40,6 +42,7 @@ export {
   DEFAULT_PREVIEW_USE_WHITE_BACKGROUND,
   DEFAULT_PREVIEW_CUSTOM_CSS,
   DEFAULT_PREVIEW_CUSTOM_LAYOUT_PATH,
+  DEFAULT_PREVIEW_STYLE,
   DEFAULT_PREVIEW_THEME,
   DEFAULT_CODE_BLOCK_THEME,
   DEFAULT_MERMAID_THEME,

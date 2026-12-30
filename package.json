@@ -157,6 +157,11 @@
         "icon": "$(shield)"
       },
       {
+        "command": "mdx-preview.commands.selectPreviewStyle",
+        "title": "Select Preview Style",
+        "category": "MDX"
+      },
+      {
         "command": "mdx-preview.commands.selectPreviewTheme",
         "title": "Select Preview Theme",
         "category": "MDX"
@@ -451,6 +456,22 @@
           "description": "Time-to-live for cached Tailwind CSS in seconds. Default: 300 (5 minutes).",
           "scope": "resource"
         },
+        "mdx-preview.preview.previewStyle": {
+          "type": "string",
+          "description": "Shape and spacing of the preview. Works with any preview theme, which controls the colors.",
+          "scope": "resource",
+          "default": "soft-docs",
+          "enum": [
+            "soft-docs",
+            "editor-native",
+            "quiet-reader"
+          ],
+          "enumDescriptions": [
+            "Tinted callouts, pill tabs and roomy spacing, like a docs site",
+            "Compact, flat panels that match VS Code's own interface",
+            "Large text and almost no boxes, for long reading"
+          ]
+        },
         "mdx-preview.preview.previewTheme": {
           "type": "string",
           "default": "none",
@@ -718,6 +739,7 @@
           "type": "boolean",
           "default": true,
           "description": "Show side accent rails on callout and admonition shim blocks.",
+          "deprecationMessage": "No preview style draws side rails, so this setting has no effect.",
           "scope": "resource"
         }
       }

@@ -43,18 +43,27 @@ All settings are prefixed with `mdx-preview.` in `settings.json`.
 | `preview.sourceLineHighlight`      | boolean | `true`        | Highlight rendered blocks by source line on hover                         |
 | `preview.sourceLineHighlightColor` | string  | `"dependent"` | Highlight color mode: `"dependent"`, `"white"`, `"black"`, `"auto"`       |
 | `preview.scrollSync`               | string  | `"off"`       | Scroll sync: `"off"`, `"editorToPreview"`, `"previewToEditor"`, `"bidirectional"` |
-| `preview.shimSideRail`             | boolean | `true`        | Show left side-accent rails on callout and admonition shim blocks         |
+| `preview.shimSideRail`             | boolean | `true`        | Deprecated. No preview style draws side rails, so it has no effect        |
 
 ### Theme Settings
 
 | Setting                   | Type    | Default              | Description                                            |
 | ------------------------- | ------- | -------------------- | ------------------------------------------------------ |
+| `preview.previewStyle`    | string  | `"soft-docs"`        | Shape and spacing of the preview (see below)           |
 | `preview.previewTheme`    | string  | `"none"`             | Preview document theme                                 |
 | `preview.codeBlockTheme`  | string  | `"auto"`             | Code block syntax theme                                |
 | `preview.mermaidTheme`    | string  | `"default"`          | Mermaid diagram theme                                  |
 | `preview.autoTheme`       | boolean | `true`               | Auto-switch preview theme pairs based on VS Code theme |
 | `diagrams.plantUmlServer` | string  | `"https://kroki.io"` | PlantUML/Kroki server URL                              |
 | `diagrams.mermaidIconPacks` | array | `[]`                 | Iconify icon packs for Mermaid `architecture-beta` diagrams |
+
+`preview.previewStyle` sets shape and spacing, and `preview.previewTheme` sets colors, so any style works with any theme:
+
+- `soft-docs`: tinted callouts, pill tabs, and roomy spacing, like a docs site.
+- `editor-native`: compact, flat panels that match VS Code's own interface.
+- `quiet-reader`: large text and almost no boxes, for long reading.
+
+`preview.customCss` loads after the style. Plain `.markdown-body` selectors still override it. Rules for callouts, tabs, and cards need a more specific selector, such as `.mdx-preview-container[data-mdx-look] .mdx-preview-content .mdx-preview-admonition`.
 
 Icon packs require a trusted workspace. Each entry is `{ "name": "...", "source": "..." }`, where `source` is a path to a local [Iconify](https://iconify.design) JSON file (relative paths resolve against the workspace folder). Reference icons in `architecture-beta` diagrams as `name:icon` (e.g. `logos:aws-lambda` from the built-in `logos` pack). See the [AWS architecture example](../examples/aws-architecture).
 
@@ -310,8 +319,7 @@ This navigation is always available regardless of the `scrollSync` mode and is e
 ```json
 {
   "mdx-preview.preview.sourceLineHighlight": true,
-  "mdx-preview.preview.sourceLineHighlightColor": "auto",
-  "mdx-preview.preview.shimSideRail": true
+  "mdx-preview.preview.sourceLineHighlightColor": "auto"
 }
 ```
 

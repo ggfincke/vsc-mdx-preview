@@ -19,6 +19,7 @@ export const CommandNames = {
   TOGGLE_SCRIPTS: 'mdx-preview.commands.toggleScripts',
 
   // theme commands
+  SELECT_PREVIEW_STYLE: 'mdx-preview.commands.selectPreviewStyle',
   SELECT_PREVIEW_THEME: 'mdx-preview.commands.selectPreviewTheme',
   SELECT_CODE_BLOCK_THEME: 'mdx-preview.commands.selectCodeBlockTheme',
   SELECT_MERMAID_THEME: 'mdx-preview.commands.selectMermaidTheme',

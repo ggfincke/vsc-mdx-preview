@@ -51,6 +51,15 @@ export const SOURCE_LINE_HIGHLIGHT_COLOR_VALUES = [
 export type SourceLineHighlightColorValue =
   (typeof SOURCE_LINE_HIGHLIGHT_COLOR_VALUES)[number];
 
+// preview style options; values match mdx-forge's data-mdx-look names
+// used in: package.json mdx-preview.preview.previewStyle setting
+export const PREVIEW_STYLE_VALUES = [
+  'soft-docs',
+  'editor-native',
+  'quiet-reader',
+] as const;
+export type PreviewStyleValue = (typeof PREVIEW_STYLE_VALUES)[number];
+
 // preview scroll sync options
 // used in: package.json mdx-preview.preview.scrollSync setting
 export const PREVIEW_SCROLL_SYNC_VALUES = [

@@ -12,6 +12,7 @@ import {
   SECURITY_POLICY_VALUES,
   SOURCE_LINE_HIGHLIGHT_COLOR_VALUES,
   PREVIEW_SCROLL_SYNC_VALUES,
+  PREVIEW_STYLE_VALUES,
 } from '@mdx-preview/contracts';
 
 // normalize a file path to a valid import path (forward slashes, relative prefix)
@@ -72,6 +73,25 @@ export const SETTINGS_ENUM_DESCRIPTORS: Record<
   string,
   readonly SettingEnumEntry[]
 > = {
+  'mdx-preview.preview.previewStyle': defineSettingEnumEntries(
+    'mdx-preview.preview.previewStyle',
+    PREVIEW_STYLE_VALUES,
+    [
+      {
+        value: 'soft-docs',
+        description:
+          'Tinted callouts, pill tabs and roomy spacing, like a docs site',
+      },
+      {
+        value: 'editor-native',
+        description: "Compact, flat panels that match VS Code's own interface",
+      },
+      {
+        value: 'quiet-reader',
+        description: 'Large text and almost no boxes, for long reading',
+      },
+    ]
+  ),
   'mdx-preview.preview.previewTheme': defineSettingEnumEntries(
     'mdx-preview.preview.previewTheme',
     PREVIEW_THEMES,
