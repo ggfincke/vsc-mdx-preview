@@ -22,6 +22,7 @@ import {
 import type { CompilerConfig } from '../../../shared/config/types';
 import type { ModuleExecutionContext } from '../types/handlers';
 import {
+  hasStaticModuleSyntax,
   protectComputedDynamicImports,
   restoreComputedDynamicImports,
   rewriteImportRuntimeRequests,
@@ -141,7 +142,8 @@ async function transform(
 
   // split on both separators: callers may pass forward-slash-normalized paths on Windows
   const isInNodeModules = fsPath.split(/[\\/]/).includes('node_modules');
-  const isEsm = isModule(code);
+  // is-module needs whitespace after import/export, which minifiers drop
+  const isEsm = isModule(code) || (await hasStaticModuleSyntax(code));
   if (isInNodeModules && !isEsm) {
     code = await rewriteLiteralDynamicImportsToRequire(code);
   } else {
