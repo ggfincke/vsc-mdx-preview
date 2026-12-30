@@ -140,6 +140,8 @@ export async function createOrShowPanel(
       log.debug('Different doc, reinitializing handshake');
       // reinitialize handshake since we're resetting the webview HTML
       preview.initWebviewHandshakePromise();
+      // replacement HTML starts empty, so an equal version must render again
+      preview.resetRenderedVersion();
       panel.title = previewTitle;
       setPanelHTMLFromPreview(preview);
       manager.setPanelDoc(preview.doc);
