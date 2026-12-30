@@ -44,7 +44,7 @@ export function getWebviewAppHTML(
 
   let styleNodeHTML = '';
   const overrideBodyStyles = useWhiteBackground
-    ? `body { color: black; background: white; }`
+    ? `body { color: black; background: white; --mdx-look-page: white; }`
     : '';
 
   const overrideDefaultStyles = !useVscodeMarkdownStyles

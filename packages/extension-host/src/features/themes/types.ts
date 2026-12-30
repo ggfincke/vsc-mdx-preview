@@ -25,11 +25,13 @@ import type {
   CodeBlockTheme,
   MermaidIconPackSetting,
   MermaidTheme,
+  PreviewStyleValue,
   PreviewTheme,
 } from '@mdx-preview/contracts';
 
 // theme configuration (extension-only)
 export interface ThemeConfiguration {
+  previewStyle: PreviewStyleValue;
   previewTheme: PreviewTheme;
   codeBlockTheme: CodeBlockTheme;
   mermaidTheme: MermaidTheme;

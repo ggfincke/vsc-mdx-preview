@@ -11,6 +11,7 @@ A modern, actively maintained successor to the original [MDX Preview](https://ma
 - **Framework Shims** - Auto-detection and built-in shims for Docusaurus, Starlight, Nextra, and Next.js
 - **Tailwind CSS** - Built-in Tailwind v4 compilation with auto-detection
 - **Syntax Highlighting** - Shiki-powered code blocks with 100+ languages and 24 themes
+- **Preview Styles** - Soft docs, editor native, or quiet reader, combined with any preview theme
 - **Preview Themes** - 16 themes (GitHub, Atom, Solarized, etc.) with auto light/dark switching
 - **Mermaid Diagrams** - Flowcharts, sequence, state, and `architecture-beta` diagrams, with configurable [Iconify](https://iconify.design) icon packs (built-in `logos` pack)
 - **PlantUML Diagrams** - Server-side rendering via configurable PlantUML server
@@ -148,6 +149,7 @@ See [Security](./docs/security.md) for the full security model.
 | ---------------------------------------------- | -------------------- | ----------------------------------------------------------- |
 | `mdx-preview.preview.enableScripts`            | `false`              | Enable JS execution (requires trusted workspace)            |
 | `mdx-preview.preview.updateMode`               | `"onType"`           | When to update: `onType`, `onSave`, `manual`                |
+| `mdx-preview.preview.previewStyle`             | `"soft-docs"`        | Shape: `soft-docs`, `editor-native`, `quiet-reader`         |
 | `mdx-preview.preview.previewTheme`             | `"none"`             | Preview theme (github-light, atom-dark, etc.)               |
 | `mdx-preview.preview.codeBlockTheme`           | `"auto"`             | Code syntax theme (`auto` matches preview)                  |
 | `mdx-preview.preview.autoTheme`                | `true`               | Auto light/dark switching with VS Code                      |
@@ -162,7 +164,7 @@ See [Security](./docs/security.md) for the full security model.
 | `mdx-preview.preview.sourceLineHighlight`      | `true`               | Highlight rendered blocks by source line on hover           |
 | `mdx-preview.preview.sourceLineHighlightColor` | `"dependent"`        | Highlight color mode: `dependent`, `white`, `black`, `auto` |
 | `mdx-preview.preview.scrollSync`               | `"off"`              | Scroll sync: `off`, `editorToPreview`, `previewToEditor`, `bidirectional` |
-| `mdx-preview.preview.shimSideRail`             | `true`               | Show side accent rails on callout/admonition shims          |
+| `mdx-preview.preview.shimSideRail`             | `true`               | Deprecated: no preview style draws side rails               |
 | `mdx-preview.preview.openMdxLinksInPreview`    | `true`               | Open `.mdx` links in preview                                |
 | `mdx-preview.componentShims`                   | `true`               | Enable framework component shims                            |
 | `mdx-preview.components.builtins`              | `true`               | Enable built-in component shims                             |

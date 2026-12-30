@@ -1,0 +1,107 @@
+/* packages/webview-client/src/features/theme/styles/shared.css */
+/* page rules every preview style builds on; --look-* tints come from mdx-forge */
+
+/* tints follow the text color, so any preview theme keeps its palette */
+.mdx-preview-container {
+  --shiki-foreground: var(--shiki-color-text, currentColor);
+  --shiki-background: color-mix(
+    in srgb,
+    var(--shiki-foreground) 5%,
+    var(--shiki-color-background, transparent)
+  );
+}
+
+/* a theme paints its own page, so lift the selected tab instead of matching it */
+.mdx-preview-container[data-mpe-theme-active='true'] {
+  --mdx-look-page: color-mix(in srgb, currentColor 14%, transparent);
+  --mdx-page-gutter: 16px;
+}
+
+/* center w/ padding so theme backgrounds still reach the edges */
+.mdx-preview-container :is(.markdown-body, .nextra-page-title) {
+  padding-inline: max(
+    var(--mdx-page-gutter, 0px),
+    calc((100% - var(--mdx-page-measure)) / 2)
+  );
+}
+
+:is(.nextra-layout-full, .nextra-layout-raw) .mdx-preview-content {
+  --mdx-page-measure: 100%;
+}
+
+/* layouts can nest a second body, which must not add its own gutter */
+.markdown-body .markdown-body {
+  padding-inline: 0;
+}
+
+.markdown-body h4 {
+  font-size: 1em;
+}
+
+.markdown-body h5 {
+  font-size: 0.95em;
+}
+
+.markdown-body h6 {
+  font-size: 0.9em;
+}
+
+.markdown-body hr {
+  height: 1px;
+  background-color: var(--look-line);
+}
+
+.markdown-body :not(pre) > code {
+  padding: 0.16em 0.4em;
+}
+
+.markdown-body :not(pre) > code::before,
+.markdown-body :not(pre) > code::after {
+  content: none;
+}
+
+.markdown-body table {
+  border-inline-start: 0;
+}
+
+.markdown-body table.highlight-line {
+  box-shadow: inset 3px 0 0 var(--mdx-source-line-color);
+}
+
+.markdown-body table :is(tr, tr:nth-child(2n)) {
+  border-top: 0;
+  background: none;
+}
+
+.markdown-body tbody > tr:hover {
+  background: var(--look-soft);
+}
+
+.markdown-body table th {
+  font-weight: 600;
+}
+
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.mdx-preview-container .mdx-preview-codeblock {
+  border: 1px solid var(--look-line);
+}
+
+.mdx-preview-codeblock-shiki pre {
+  margin: 0;
+  padding: var(--mdx-code-inset, 16px);
+  border: 0;
+}
+
+.mdx-preview-codeblock-title {
+  border-color: var(--look-line);
+  background: var(--look-soft);
+  color: var(--look-dim);
+}
+
+.mdx-preview-codeblock-shiki .line.highlighted {
+  border-left-color: var(--look-link);
+  background: color-mix(in srgb, var(--look-link) 13%, transparent);
+}

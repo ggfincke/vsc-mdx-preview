@@ -2,14 +2,20 @@
 // React context for theme state - consumes state pushed from extension (server-driven theming)
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { injectPreviewTheme, injectCodeBlockTheme } from './loader';
+import {
+  injectPreviewTheme,
+  injectCodeBlockTheme,
+  injectPreviewStyle,
+} from './loader';
 import {
   DEFAULT_PLANTUML_SERVER,
+  DEFAULT_PREVIEW_STYLE,
   isLightPreviewTheme,
 } from '@mdx-preview/contracts';
 import type {
   CodeBlockTheme,
   MermaidTheme,
+  PreviewStyleValue,
   PreviewTheme,
   ResolvedMermaidIconPack,
   WebviewThemeState,
@@ -27,7 +33,8 @@ interface ThemeContextValue {
   isDark: boolean;
   isHighContrast: boolean;
   isPreviewContentLight: boolean;
-  // preview theme (pushed from extension)
+  // preview style & themes (pushed from extension)
+  previewStyle: PreviewStyleValue;
   previewTheme: PreviewTheme;
   codeBlockTheme: CodeBlockTheme;
   mermaidTheme: MermaidTheme;
@@ -44,7 +51,10 @@ function useThemeValue(): ThemeContextValue {
     getCurrentVSCodeTheme
   );
 
-  // preview themes (pushed from extension)
+  // preview style & themes (pushed from extension)
+  const [previewStyle, setPreviewStyle] = useState<PreviewStyleValue>(
+    DEFAULT_PREVIEW_STYLE
+  );
   const [previewTheme, setPreviewTheme] = useState<PreviewTheme>('none');
   const [codeBlockTheme, setCodeBlockTheme] = useState<CodeBlockTheme>('auto');
   const [mermaidTheme, setMermaidTheme] = useState<MermaidTheme>('default');
@@ -71,8 +81,14 @@ function useThemeValue(): ThemeContextValue {
     injectCodeBlockTheme(codeBlockTheme, isVSCodeLight);
   }, [codeBlockTheme, isVSCodeLight]);
 
+  // inject preview style CSS when it changes
+  useEffect(() => {
+    injectPreviewStyle(previewStyle);
+  }, [previewStyle]);
+
   // handler for setting preview theme state from extension
   const setPreviewThemeState = useCallback((state: WebviewThemeState) => {
+    setPreviewStyle(state.previewStyle);
     setPreviewTheme(state.previewTheme);
     setCodeBlockTheme(state.codeBlockTheme);
     setMermaidTheme(state.mermaidTheme);
@@ -90,6 +106,7 @@ function useThemeValue(): ThemeContextValue {
         previewTheme === 'none'
           ? isVSCodeLight
           : isLightPreviewTheme(previewTheme),
+      previewStyle,
       previewTheme,
       codeBlockTheme,
       mermaidTheme,
@@ -99,6 +116,7 @@ function useThemeValue(): ThemeContextValue {
     }),
     [
       vsCodeTheme,
+      previewStyle,
       previewTheme,
       isVSCodeLight,
       codeBlockTheme,

@@ -18,6 +18,7 @@ export const DEFAULT_PREVIEW_USE_VSCODE_MARKDOWN_STYLES = true;
 export const DEFAULT_PREVIEW_USE_WHITE_BACKGROUND = false;
 export const DEFAULT_PREVIEW_CUSTOM_CSS = '';
 export const DEFAULT_PREVIEW_CUSTOM_LAYOUT_PATH = '';
+export const DEFAULT_PREVIEW_STYLE = 'soft-docs' as const;
 export const DEFAULT_PREVIEW_THEME = 'none' as const;
 export const DEFAULT_CODE_BLOCK_THEME = 'auto' as const;
 export const DEFAULT_MERMAID_THEME = 'default' as const;
@@ -64,6 +65,7 @@ export const SETTINGS_DEFAULTS = {
   'preview.useWhiteBackground': DEFAULT_PREVIEW_USE_WHITE_BACKGROUND,
   'preview.customCss': DEFAULT_PREVIEW_CUSTOM_CSS,
   'preview.mdx.customLayoutFilePath': DEFAULT_PREVIEW_CUSTOM_LAYOUT_PATH,
+  'preview.previewStyle': DEFAULT_PREVIEW_STYLE,
   'preview.previewTheme': DEFAULT_PREVIEW_THEME,
   'preview.codeBlockTheme': DEFAULT_CODE_BLOCK_THEME,
   'preview.mermaidTheme': DEFAULT_MERMAID_THEME,

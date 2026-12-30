@@ -5,7 +5,9 @@ import * as vscode from 'vscode';
 import { createTaggedLogger } from '../../shared/logging/logger';
 import {
   LogTags,
+  PREVIEW_STYLE_VALUES,
   SOURCE_LINE_HIGHLIGHT_COLOR_VALUES,
+  type PreviewStyleValue,
   type SourceLineHighlightColorValue,
 } from '@mdx-preview/contracts';
 import { getConfigManager, getPreviewManager } from '../../app/services';
@@ -35,6 +37,12 @@ interface ThemeSelectorOptions<T extends string> {
   placeHolder: string;
   logMessage: string;
 }
+
+const PREVIEW_STYLE_LABELS: Record<PreviewStyleValue, string> = {
+  'soft-docs': 'Soft Docs',
+  'editor-native': 'Editor Native',
+  'quiet-reader': 'Quiet Reader',
+};
 
 const SOURCE_LINE_HIGHLIGHT_COLOR_LABELS: Record<
   SourceLineHighlightColorValue,
@@ -79,6 +87,16 @@ function createThemeSelector<T extends string>(
 }
 
 export const commands: CommandDefinition[] = [
+  {
+    id: CommandNames.SELECT_PREVIEW_STYLE,
+    handler: createThemeSelector<PreviewStyleValue>({
+      configKey: SETTINGS.PREVIEW_STYLE,
+      themes: PREVIEW_STYLE_VALUES,
+      labels: PREVIEW_STYLE_LABELS,
+      placeHolder: 'Select preview style',
+      logMessage: 'selectPreviewStyle command triggered',
+    }),
+  },
   {
     id: CommandNames.SELECT_PREVIEW_THEME,
     handler: createThemeSelector<PreviewTheme>({

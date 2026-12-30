@@ -31,7 +31,6 @@ import { useTheme } from '../features/theme/runtime';
 import { useTrust, usePreview, useLoading, useUIFlags } from './state';
 import { PREVIEW_CONTENT_CLASS, PREVIEW_ROOT_CLASS } from './constants';
 import './styles/App.css';
-import '../features/preview/shared/styles/admonitions.css';
 // base generic shim styles from extracted doc-components library
 import 'mdx-forge/components/styles/generic.css';
 import '../features/shims/vscode-dark-adapter.css';
@@ -60,11 +59,10 @@ function App() {
     setPreviousContent(content);
     setEvaluatedComponent(null);
   }
-  const { shimSideRailEnabled, sourceLineHighlightColorMode, zoomLevel } =
-    useUIFlags();
+  const { sourceLineHighlightColorMode, zoomLevel } = useUIFlags();
 
-  // get theme context for MPE preview themes
-  const { previewTheme } = useTheme();
+  // get preview style & theme for the root attributes
+  const { previewStyle, previewTheme } = useTheme();
 
   log.debug(
     `Render state: isLoading=${isLoading}, content=${content?.mode ?? 'null'}, error=${error ? 'yes' : 'no'}, isStale=${isStale}`
@@ -181,8 +179,8 @@ function App() {
       className={`${PREVIEW_ROOT_CLASS} ${nextraLayoutClass}`.trim()}
       onClick={handleLinkClick}
       style={zoomLevel !== 1 ? { zoom: zoomLevel } : undefined}
+      data-mdx-look={previewStyle}
       data-mpe-theme-active={previewTheme !== 'none' ? 'true' : undefined}
-      data-shim-side-rail={shimSideRailEnabled ? 'on' : 'off'}
       data-source-line-highlight-color={sourceLineHighlightColorMode}
     >
       <StaleIndicator isStale={isStale} />
