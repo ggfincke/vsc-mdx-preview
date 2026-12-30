@@ -107,6 +107,12 @@ export async function createOrShowPanel(
       () => {
         log.debug('Panel disposed');
         preview.active = false;
+        // a closed panel never reports an inactive view state
+        vscode.commands.executeCommand(
+          'setContext',
+          MDX_PREVIEW_FOCUS_CONTEXT_KEY,
+          false
+        );
         getOutlineProvider()?.clear();
         dispose();
         // tear down watchers & release the instance; reopen builds a fresh Preview
