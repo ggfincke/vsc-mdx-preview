@@ -6,11 +6,11 @@ This document covers the current development workflow for the `vsc-mdx-preview` 
 
 ## Prerequisites
 
-- Node.js 24.19.0 for reproducible local builds, CI, and releases
-- npm 11.17.0
+- Node.js 24.24.0 for reproducible local builds, CI, and releases
+- npm 11.21.3
 - VS Code 1.104+
 
-The contributor toolchain runs on Node.js 24.19.0. The packaged extension still
+The contributor toolchain runs on Node.js 24.24.0. The packaged extension still
 runs inside VS Code's Node.js 22.18 extension host, and the extension bundle
 retains its `node20` esbuild target for runtime compatibility. The root
 `engines.node` range describes npm installation support for the development
