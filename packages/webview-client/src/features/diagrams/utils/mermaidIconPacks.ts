@@ -40,6 +40,42 @@ function sanitizeIconBody(body: string): string {
   return inner ? inner[1] : '';
 }
 
+const GRADIENT_RE =
+  /<(linear|radial)Gradient\b([^>]*)>([\s\S]*?)<\/\1Gradient>/g;
+
+// mermaid's icons plugin repaints gradients w/ the text color, which hides white
+// glyphs on dark pages, so paint w/ one of the gradient's own colors instead
+function flattenGradients(body: string): string {
+  const paints = new Map<string, string>();
+  for (const [, , attributes, stops] of body.matchAll(GRADIENT_RE)) {
+    const id = /\bid="([^"]+)"/.exec(attributes)?.[1];
+    const colors = [...stops.matchAll(/\bstop-color="([^"]+)"/g)];
+    if (id && colors.length > 0) {
+      // fading gradients are shading overlays, so drop them rather than fill
+      const paint = stops.includes('stop-opacity')
+        ? 'none'
+        : colors[Math.floor(colors.length / 2)][1];
+      paints.set(id, paint);
+    }
+  }
+  return body.replace(
+    /url\(#([^)]+)\)/g,
+    (reference, id: string) => paints.get(id) ?? reference
+  );
+}
+
+function flattenPackGradients<T extends IconifyIconPack>(pack: T): T {
+  return {
+    ...pack,
+    icons: Object.fromEntries(
+      Object.entries(pack.icons).map(([name, icon]) => [
+        name,
+        { ...icon, body: flattenGradients(icon.body) },
+      ])
+    ),
+  };
+}
+
 // 'logos' is the builtin; user pack names must be a simple prefix token
 const DYNAMIC_PACK_NAME_RE = /^[a-z0-9][a-z0-9_-]*$/i;
 
@@ -70,7 +106,7 @@ function sanitizeIconPack(
     const icon = value as IconifyIcon;
     icons[key] = {
       ...icon,
-      body: sanitizeIconBody(icon.body),
+      body: flattenGradients(sanitizeIconBody(icon.body)),
     };
   }
   if (Object.keys(icons).length === 0) {
@@ -83,7 +119,10 @@ function sanitizeIconPack(
 // loaded locally (not via CDN) so it works offline & under the webview CSP
 let builtinRegistered = false;
 const builtinIconPackLoader = createLazyValueLoader(
-  async () => (await import('@iconify-json/logos/icons.json')).default,
+  async () =>
+    flattenPackGradients(
+      (await import('@iconify-json/logos/icons.json')).default
+    ),
   { allowRetry: true }
 );
 
