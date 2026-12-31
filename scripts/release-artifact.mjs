@@ -159,7 +159,7 @@ async function request(url, options = {}) {
 
 // stores can take a while to list an upload they already accepted
 async function waitForUpload(lookup) {
-  const deadline = Date.now() + 180000;
+  const deadline = Date.now() + 30 * 60 * 1000;
   for (;;) {
     let lastError;
     try {
@@ -171,7 +171,9 @@ async function waitForUpload(lookup) {
       lastError = error;
     }
     if (Date.now() >= deadline) {
-      throw lastError ?? new Error('Version not listed 3 minutes after upload');
+      throw (
+        lastError ?? new Error('Version not listed 30 minutes after upload')
+      );
     }
     await delay(10000);
   }

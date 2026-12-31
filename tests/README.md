@@ -59,6 +59,8 @@ npm run test:watch
 
 ## Packaged preview smoke test
 
+CI runs this on every pull request, against the oldest VS Code in `engines.vscode` and the latest release.
+
 Run on Linux with an active Wayland or X11 display (headless Sway works), `unzip`, the repo's Node/npm toolchain, and VS Code Desktop. The runner defaults to `/usr/share/code/code`. Set `VSCODE_EXECUTABLE` to the absolute desktop binary path for another installation. Use a trusted, locally built VSIX.
 
 ```bash
