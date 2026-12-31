@@ -255,14 +255,15 @@ function processCandidate(
     return undefined;
   }
 
-  const normalizedResolved = normalizePathSeparators(resolved);
+  // candidates use forward slashes, but resolved paths stay platform-native
+  const fsPath = path.normalize(resolved);
   // skip .d.ts files
-  if (normalizedResolved.endsWith('.d.ts')) {
+  if (fsPath.endsWith('.d.ts')) {
     return undefined;
   }
-  log.debug(`${specifier} -> ${normalizedResolved}`);
+  log.debug(`${specifier} -> ${fsPath}`);
   return buildResolutionResult(
-    normalizedResolved,
+    fsPath,
     specifier,
     ResolutionStrategy.TypeScript
   );

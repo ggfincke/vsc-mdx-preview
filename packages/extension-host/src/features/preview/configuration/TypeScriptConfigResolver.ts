@@ -30,15 +30,16 @@ const configCache = new PathCache<CachedTypeScriptConfig>({
   logTag: LogTags.TS_CONFIG,
   maxEntries: TSCONFIG_CACHE_MAX_ENTRIES,
 });
-const configChangeListeners = new Set<(configFile: string) => void>();
+const configChangeListeners = new Set<(configKey: string) => void>();
 const configRefreshListeners = new Set<() => void>();
 
-function normalizeConfigPath(configPath: string): string {
+// compare config paths by key; aliases resolve from the path's real casing
+function getConfigPathKey(configPath: string): string {
   return normalizePathForComparison(path.resolve(configPath));
 }
 
 function getCacheKey(configFile: string): string {
-  return path.dirname(normalizeConfigPath(configFile));
+  return path.dirname(getConfigPathKey(configFile));
 }
 
 function getResolutionInputPath(cacheKey: string): string | undefined {
@@ -72,31 +73,30 @@ function collectResolutionInputPaths(
   configFile: string,
   parseCache: Map<string, string>
 ): string[] {
-  const inputPaths = new Set([normalizeConfigPath(configFile)]);
+  const inputPaths = new Set([path.resolve(configFile)]);
 
   for (const cacheKey of parseCache.keys()) {
     const inputPath = getResolutionInputPath(cacheKey);
     if (inputPath && path.isAbsolute(inputPath)) {
-      inputPaths.add(normalizeConfigPath(inputPath));
+      inputPaths.add(path.resolve(inputPath));
     }
   }
 
   return [...inputPaths];
 }
 
-function notifyConfigChange(configFile: string): void {
+function notifyConfigChange(configKey: string): void {
   for (const listener of configChangeListeners) {
-    listener(configFile);
+    listener(configKey);
   }
 }
 
 function handleConfigEvent(configFile: string, event: string): void {
-  const normalizedConfigFile = normalizeConfigPath(configFile);
-  log.debug(`TypeScript config ${event}: ${normalizedConfigFile}`);
+  log.debug(`TypeScript config ${event}: ${configFile}`);
 
   // extended inputs can contribute to any cached leaf
   configCache.clear();
-  notifyConfigChange(normalizedConfigFile);
+  notifyConfigChange(getConfigPathKey(configFile));
 }
 
 const configWatchHandlers: WatchHandlers<string, CachedTypeScriptConfig> = {
@@ -119,9 +119,7 @@ export function getTsConfigCandidatePaths(documentPath: string): string[] {
   let currentDir = path.dirname(path.resolve(documentPath));
 
   while (currentDir) {
-    candidatePaths.push(
-      normalizeConfigPath(path.join(currentDir, 'tsconfig.json'))
-    );
+    candidatePaths.push(path.join(currentDir, 'tsconfig.json'));
 
     const parentDir = path.dirname(currentDir);
     if (parentDir === currentDir) {
@@ -141,8 +139,8 @@ export function resolveTypescriptConfig(
     return null;
   }
 
-  const normalizedConfigFile = normalizeConfigPath(configFile);
-  const cacheKey = getCacheKey(normalizedConfigFile);
+  const resolvedConfigFile = path.resolve(configFile);
+  const cacheKey = getCacheKey(resolvedConfigFile);
   const cached = configCache.get(cacheKey);
   if (cached !== undefined) {
     return cached.configuration;
@@ -151,24 +149,24 @@ export function resolveTypescriptConfig(
   const parseCache = new Map<string, string>();
 
   try {
-    const result = parseTsconfig(normalizedConfigFile, parseCache);
+    const result = parseTsconfig(resolvedConfigFile, parseCache);
     const compilerOptions = result.compilerOptions ?? {};
 
     const configuration: TypeScriptConfiguration = {
       baseUrl: compilerOptions.baseUrl,
       paths: compilerOptions.paths as Record<string, string[]> | undefined,
       rootDir: compilerOptions.rootDir,
-      configPath: normalizedConfigFile,
+      configPath: resolvedConfigFile,
     };
 
     log.debug(
-      `Parsed ${normalizedConfigFile}: baseUrl=${configuration.baseUrl}, paths=${Object.keys(configuration.paths ?? {}).length} aliases`
+      `Parsed ${resolvedConfigFile}: baseUrl=${configuration.baseUrl}, paths=${Object.keys(configuration.paths ?? {}).length} aliases`
     );
 
     configCache.set(cacheKey, {
       configuration,
       resolutionInputPaths: collectResolutionInputPaths(
-        normalizedConfigFile,
+        resolvedConfigFile,
         parseCache
       ),
     });
@@ -176,12 +174,12 @@ export function resolveTypescriptConfig(
     return configuration;
   } catch (err) {
     getErrorReporter().reportSilent(err, ErrorContext.Config, {
-      configPath: normalizedConfigFile,
+      configPath: resolvedConfigFile,
     });
     configCache.set(cacheKey, {
       configuration: null,
       resolutionInputPaths: collectResolutionInputPaths(
-        normalizedConfigFile,
+        resolvedConfigFile,
         parseCache
       ),
     });
@@ -211,7 +209,7 @@ function getActiveWatchPaths(documentPath: string): string[] {
 }
 
 function onTypeScriptConfigChange(
-  listener: (configFile: string) => void
+  listener: (configKey: string) => void
 ): vscode.Disposable {
   configChangeListeners.add(listener);
   return {
@@ -228,19 +226,24 @@ export function watchTypeScriptConfig(
   let disposed = false;
 
   const replaceOwnedPaths = () => {
-    const nextPaths = new Set(getActiveWatchPaths(documentPath));
+    const nextPaths = new Map(
+      getActiveWatchPaths(documentPath).map((configPath) => [
+        getConfigPathKey(configPath),
+        configPath,
+      ])
+    );
 
-    for (const [configPath, disposable] of ownedPaths) {
-      if (!nextPaths.has(configPath)) {
+    for (const [configKey, disposable] of ownedPaths) {
+      if (!nextPaths.has(configKey)) {
         disposable.dispose();
-        ownedPaths.delete(configPath);
+        ownedPaths.delete(configKey);
       }
     }
 
-    for (const configPath of nextPaths) {
-      if (!ownedPaths.has(configPath)) {
+    for (const [configKey, configPath] of nextPaths) {
+      if (!ownedPaths.has(configKey)) {
         ownedPaths.set(
-          configPath,
+          configKey,
           configCache.retainFile(configPath, configWatchHandlers)
         );
       }
@@ -257,8 +260,8 @@ export function watchTypeScriptConfig(
     }
   };
 
-  const changeSubscription = onTypeScriptConfigChange((configFile) => {
-    if (!ownedPaths.has(configFile)) {
+  const changeSubscription = onTypeScriptConfigChange((configKey) => {
+    if (!ownedPaths.has(configKey)) {
       return;
     }
 
