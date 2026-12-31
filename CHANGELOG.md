@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-31
+
 ### Fixed
 
 - **Windows**: update the preview when you edit a component or stylesheet the MDX file imports, including through a `tsconfig` alias. It used to keep showing the old version.
