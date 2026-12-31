@@ -99,70 +99,77 @@ describe('SassHandler module runtime integration', () => {
     );
   });
 
-  it('keeps nested Sass watch metadata on the extension host', async () => {
-    const tempDir = fs.mkdtempSync(
-      path.join(os.tmpdir(), 'mdx-preview-sass-fetch-')
-    );
-    try {
-      const entryPath = path.join(tempDir, 'entry.mdx');
-      const fsPath = path.join(tempDir, 'styles', 'main.scss');
-      const partialPath = path.join(tempDir, 'styles', '_theme.scss');
-      const nestedPath = path.join(tempDir, 'styles', 'tokens', '_tone.scss');
-      const liveSource = '@use "theme"; .live { color: theme.$tone; }';
-      fs.mkdirSync(path.dirname(nestedPath), { recursive: true });
-      fs.writeFileSync(fsPath, '.disk { color: red; }');
-      fs.writeFileSync(partialPath, '@use "tokens/tone"; $tone: tone.$tone;');
-      fs.writeFileSync(nestedPath, '$tone: rebeccapurple;');
-      vscode.workspace.textDocuments.push({
-        uri: vscode.Uri.file(fsPath),
-        getText: () => liveSource,
-      });
-      mockCheckFsPathAsync.mockResolvedValue(true);
-      mockUnifiedResolver.resolveAsync.mockResolvedValue({
-        fsPath,
-        isBuiltInShim: false,
-      });
-      mockGet.mockResolvedValue(await import('sass'));
-      const dependentFsPaths = new Set<string>();
-      const preview = {
-        entryFsDirectory: tempDir,
-        dependentFsPaths,
-        dependencyGeneration: 1,
-        commitModuleDependencySnapshot: vi.fn(
-          (ownerFsPath, _dependencies, watchFiles) => {
-            dependentFsPaths.add(ownerFsPath);
-            for (const watchFile of watchFiles ?? []) {
-              dependentFsPaths.add(watchFile);
+  // the workspace brings its own Sass, so cover both supported majors
+  it.each([
+    ['1', () => import('sass')],
+    ['2', () => import('sass2')],
+  ])(
+    'keeps nested Sass %s watch metadata on the extension host',
+    async (_major, loadSass) => {
+      const tempDir = fs.mkdtempSync(
+        path.join(os.tmpdir(), 'mdx-preview-sass-fetch-')
+      );
+      try {
+        const entryPath = path.join(tempDir, 'entry.mdx');
+        const fsPath = path.join(tempDir, 'styles', 'main.scss');
+        const partialPath = path.join(tempDir, 'styles', '_theme.scss');
+        const nestedPath = path.join(tempDir, 'styles', 'tokens', '_tone.scss');
+        const liveSource = '@use "theme"; .live { color: theme.$tone; }';
+        fs.mkdirSync(path.dirname(nestedPath), { recursive: true });
+        fs.writeFileSync(fsPath, '.disk { color: red; }');
+        fs.writeFileSync(partialPath, '@use "tokens/tone"; $tone: tone.$tone;');
+        fs.writeFileSync(nestedPath, '$tone: rebeccapurple;');
+        vscode.workspace.textDocuments.push({
+          uri: vscode.Uri.file(fsPath),
+          getText: () => liveSource,
+        });
+        mockCheckFsPathAsync.mockResolvedValue(true);
+        mockUnifiedResolver.resolveAsync.mockResolvedValue({
+          fsPath,
+          isBuiltInShim: false,
+        });
+        mockGet.mockResolvedValue(await loadSass());
+        const dependentFsPaths = new Set<string>();
+        const preview = {
+          entryFsDirectory: tempDir,
+          dependentFsPaths,
+          dependencyGeneration: 1,
+          commitModuleDependencySnapshot: vi.fn(
+            (ownerFsPath, _dependencies, watchFiles) => {
+              dependentFsPaths.add(ownerFsPath);
+              for (const watchFile of watchFiles ?? []) {
+                dependentFsPaths.add(watchFile);
+              }
             }
-          }
-        ),
-        typescriptConfiguration: undefined,
-        configuration: {
-          updateMode: 'onType',
-          useSucraseTranspiler: false,
-        },
-        doc: { uri: vscode.Uri.file(entryPath) },
-        getWebviewUri: () => undefined,
-        webviewHandle: {},
-      } as Preview;
+          ),
+          typescriptConfiguration: undefined,
+          configuration: {
+            updateMode: 'onType',
+            useSucraseTranspiler: false,
+          },
+          doc: { uri: vscode.Uri.file(entryPath) },
+          getWebviewUri: () => undefined,
+          webviewHandle: {},
+        } as Preview;
 
-      const result = await fetchLocal(
-        './styles/main.scss',
-        false,
-        entryPath,
-        preview
-      );
+        const result = await fetchLocal(
+          './styles/main.scss',
+          false,
+          entryPath,
+          preview
+        );
 
-      expect(result?.css).toContain('.live');
-      expect(result?.css).toContain('color: rebeccapurple;');
-      expect(result?.css).not.toContain('.disk');
-      expect(result?.dependencies).toEqual([]);
-      expect(result).not.toHaveProperty('watchFiles');
-      expect(preview.dependentFsPaths).toEqual(
-        new Set([fsPath, partialPath, nestedPath])
-      );
-    } finally {
-      fs.rmSync(tempDir, { recursive: true, force: true });
+        expect(result?.css).toContain('.live');
+        expect(result?.css).toContain('color: rebeccapurple;');
+        expect(result?.css).not.toContain('.disk');
+        expect(result?.dependencies).toEqual([]);
+        expect(result).not.toHaveProperty('watchFiles');
+        expect(preview.dependentFsPaths).toEqual(
+          new Set([fsPath, partialPath, nestedPath])
+        );
+      } finally {
+        fs.rmSync(tempDir, { recursive: true, force: true });
+      }
     }
-  });
+  );
 });
