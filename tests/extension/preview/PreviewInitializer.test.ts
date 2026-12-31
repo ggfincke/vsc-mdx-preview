@@ -202,7 +202,7 @@ describe('PreviewInitializer', () => {
     const exactPattern = createFileSystemWatcher.mock.calls.at(-1)?.[0];
     expect(exactPattern).toBeInstanceOf(vscode.RelativePattern);
     expect((exactPattern as vscode.RelativePattern).baseUri.fsPath).toBe(
-      '/workspace/styles'
+      path.resolve('/workspace/styles')
     );
     expect((exactPattern as vscode.RelativePattern).pattern).toBe(
       'theme[[]dark[]][*].css'

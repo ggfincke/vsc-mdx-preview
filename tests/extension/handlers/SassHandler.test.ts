@@ -87,10 +87,10 @@ describe('SassHandler', () => {
   });
 
   it('compiles live SCSS & indented Sass w/ watch-only loaded URLs', async () => {
-    const fsPath = '/workspace/styles/main.scss';
-    const partialPath = '/workspace/styles/_theme.scss';
-    const nestedPath = '/workspace/styles/tokens/_colors.scss';
-    const sassPath = '/workspace/styles/main.sass';
+    const fsPath = path.resolve('/workspace/styles/main.scss');
+    const partialPath = path.resolve('/workspace/styles/_theme.scss');
+    const nestedPath = path.resolve('/workspace/styles/tokens/_colors.scss');
+    const sassPath = path.resolve('/workspace/styles/main.sass');
     const scssSource = '$tone: blue; .live { color: $tone; }';
     const sassSource = '$tone: blue\n.live\n  color: $tone';
     const compileStringAsync = vi
@@ -131,10 +131,7 @@ describe('SassHandler', () => {
     expect(result.css).toBe('.live{color:blue;}');
     expect(result.code).toBe('');
     expect(result.dependencies).toEqual([]);
-    expect(result.watchFiles).toEqual([
-      path.normalize(partialPath),
-      path.normalize(nestedPath),
-    ]);
+    expect(result.watchFiles).toEqual([partialPath, nestedPath]);
 
     const options = compileStringAsync.mock.calls[0][1] as {
       importers: Array<{ findFileUrl: (url: string) => URL | null }>;

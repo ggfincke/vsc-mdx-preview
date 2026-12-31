@@ -1,6 +1,7 @@
 // tests/extension/rpc-input-validation.test.ts
 // verify representative RPC validation boundaries
 
+import * as path from 'path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockErrorReporter, mockTrustManager } from '../helpers/mock-services';
 
@@ -149,7 +150,7 @@ describe('RPC Input Validation', () => {
     await navigationHandle.openPreview('linked.mdx');
 
     expect(mockVscode.workspace.openTextDocument).toHaveBeenCalledWith(
-      '/workspace/docs/linked.mdx'
+      path.resolve('/workspace/docs/linked.mdx')
     );
     expect(mockVscode.window.showTextDocument).toHaveBeenCalledWith(
       {},

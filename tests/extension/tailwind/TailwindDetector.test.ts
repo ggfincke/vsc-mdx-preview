@@ -76,6 +76,7 @@ vi.mock(
 );
 
 import { TailwindDetector } from '../../../packages/extension-host/src/features/tailwind/TailwindDetector';
+import { normalizePathForComparison } from '../../../packages/extension-host/src/shared/utils/path-utils';
 import { STANDARD_DEBOUNCE_MS } from '@mdx-preview/contracts';
 
 const tempDirs: string[] = [];
@@ -308,12 +309,14 @@ describe('TailwindDetector entry CSS scan scope', () => {
 
     expect(onWorkspaceChange).toHaveBeenCalledTimes(1);
     expect(new Set(onWorkspaceChange.mock.calls[0][0])).toEqual(
-      new Set([
-        emptyThenWrittenCssPath,
-        existingCssPath,
-        createdCssPath,
-        configPath,
-      ])
+      new Set(
+        [
+          emptyThenWrittenCssPath,
+          existingCssPath,
+          createdCssPath,
+          configPath,
+        ].map(normalizePathForComparison)
+      )
     );
     expect(onSiblingChange).not.toHaveBeenCalled();
 

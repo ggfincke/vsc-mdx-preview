@@ -71,7 +71,7 @@ describe('SassHandler module runtime integration', () => {
   });
 
   it('loads Sass from the document workspace & rewrites compiled url()', async () => {
-    const workspaceRoot = path.join('/workspace', 'project');
+    const workspaceRoot = path.resolve('/workspace', 'project');
     vscode.workspace.workspaceFolders.push({
       uri: vscode.Uri.file(workspaceRoot),
     });
