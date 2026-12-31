@@ -249,9 +249,11 @@ function registryAdapters(directory, version) {
         await verifyRemote(await request(metadata.files.download), sha256);
         return 'already verified';
       }
-      run(path.join(root, 'node_modules/.bin/ovsx'), ['publish', artifact], {
-        stdio: 'inherit',
-      });
+      run(
+        path.join(root, 'node_modules/.bin/ovsx'),
+        ['publish', '--trusted-publishing', artifact],
+        { stdio: 'inherit' }
+      );
       const uploaded = await waitForUpload(async () => {
         const metadata = await request(url);
         return metadata && request((await metadata.json()).files.download);

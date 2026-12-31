@@ -90,7 +90,6 @@ jobs:
         run: node scripts/release-artifact.mjs publish "$RUNNER_TEMP/release" "$RELEASE_VERSION"
         env:
           RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Report destination status
         if: always()
