@@ -860,6 +860,7 @@
     "ovsx": "1.5.0",
     "prettier": "^3.10.3",
     "sass": "^1.109.0",
+    "sass2": "npm:sass@^2.3.0",
     "tsx": "^4.23.18",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
     "typescript-eslint": "^8.79.0",
