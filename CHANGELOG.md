@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-31
+
+### Fixed
+
+- Draw exponents, limits, and other small math at the right size.
+
+### Changed
+
+- Refresh dependencies, including DOMPurify, KaTeX, MDX, and Shiki.
+- Remove Mermaid options that no longer have any effect.
+- Correct outdated install, settings, and example docs.
+
 ## [1.8.0] - 2026-12-30
 
 ### Added
