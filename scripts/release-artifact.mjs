@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -156,6 +157,26 @@ async function request(url, options = {}) {
   return response;
 }
 
+// stores can take a while to list an upload they already accepted
+async function waitForUpload(lookup) {
+  const deadline = Date.now() + 180000;
+  for (;;) {
+    let lastError;
+    try {
+      const response = await lookup();
+      if (response) {
+        return response;
+      }
+    } catch (error) {
+      lastError = error;
+    }
+    if (Date.now() >= deadline) {
+      throw lastError ?? new Error('Version not listed 3 minutes after upload');
+    }
+    await delay(10000);
+  }
+}
+
 async function verifyRemote(response, sha256) {
   assert(response, 'Published artifact is missing');
   assert.equal(
@@ -215,7 +236,7 @@ function registryAdapters(directory, version) {
         ['publish', '--packagePath', artifact],
         { stdio: 'inherit' }
       );
-      await verifyRemote(await request(url), sha256);
+      await verifyRemote(await waitForUpload(() => request(url)), sha256);
       return 'published and verified';
     },
     openvsx: async ({ artifact, sha256 }) => {
@@ -229,12 +250,11 @@ function registryAdapters(directory, version) {
       run(path.join(root, 'node_modules/.bin/ovsx'), ['publish', artifact], {
         stdio: 'inherit',
       });
-      const metadata = await request(url);
-      assert(metadata, 'OpenVSX version missing after publish');
-      await verifyRemote(
-        await request((await metadata.json()).files.download),
-        sha256
-      );
+      const uploaded = await waitForUpload(async () => {
+        const metadata = await request(url);
+        return metadata && request((await metadata.json()).files.download);
+      });
+      await verifyRemote(uploaded, sha256);
       return 'published and verified';
     },
     github: async ({ artifact, file, sha256 }) => {
@@ -258,20 +278,26 @@ function registryAdapters(directory, version) {
             { stdio: 'inherit' }
           );
         }
-        run(
-          'gh',
-          [
-            'release',
-            'upload',
-            `v${version}`,
-            path.join(directory, 'SHA256SUMS'),
-            path.join(directory, 'release.json'),
-            '--clobber',
-            '--repo',
-            'ggfincke/vsc-mdx-preview',
-          ],
-          { stdio: 'inherit' }
-        );
+        const stale = ['SHA256SUMS', 'release.json'].filter((name) => {
+          const bytes = fs.readFileSync(path.join(directory, name));
+          const current = release.assets.find((item) => item.name === name);
+          return current?.digest !== `sha256:${digest(bytes)}`;
+        });
+        if (stale.length > 0) {
+          run(
+            'gh',
+            [
+              'release',
+              'upload',
+              `v${version}`,
+              ...stale.map((name) => path.join(directory, name)),
+              '--clobber',
+              '--repo',
+              'ggfincke/vsc-mdx-preview',
+            ],
+            { stdio: 'inherit' }
+          );
+        }
       } else {
         run(
           'gh',
