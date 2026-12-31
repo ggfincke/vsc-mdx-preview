@@ -58,6 +58,7 @@ vitest.config.ts
 tests/vitest.config.ts
 eslint.config.mjs
 esbuild.config.mjs
+.dependency-cruiser.cjs
 package-lock.json
 
 # Claude/AI configuration
