@@ -31,7 +31,7 @@ A modern, actively maintained successor to the original [MDX Preview](https://ma
 
 From the Marketplace: search for **"Modern MDX Preview"** in the Extensions view and install.
 
-From a `.vsix` file (pre-release builds ahead of the Marketplace):
+From a `.vsix` file:
 
 1. Download the `.vsix` from the [GitHub releases page](https://github.com/ggfincke/vsc-mdx-preview/releases)
 2. In VS Code: Extensions view -> `...` menu -> **Install from VSIX...**, or run `code --install-extension vsc-mdx-preview-<version>.vsix`
@@ -164,7 +164,6 @@ See [Security](./docs/security.md) for the full security model.
 | `mdx-preview.preview.sourceLineHighlight`      | `true`               | Highlight rendered blocks by source line on hover           |
 | `mdx-preview.preview.sourceLineHighlightColor` | `"dependent"`        | Highlight color mode: `dependent`, `white`, `black`, `auto` |
 | `mdx-preview.preview.scrollSync`               | `"off"`              | Scroll sync: `off`, `editorToPreview`, `previewToEditor`, `bidirectional` |
-| `mdx-preview.preview.shimSideRail`             | `true`               | Deprecated: no preview style draws side rails               |
 | `mdx-preview.preview.openMdxLinksInPreview`    | `true`               | Open `.mdx` links in preview                                |
 | `mdx-preview.componentShims`                   | `true`               | Enable framework component shims                            |
 | `mdx-preview.components.builtins`              | `true`               | Enable built-in component shims                             |
