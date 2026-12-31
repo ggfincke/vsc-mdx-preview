@@ -1,6 +1,7 @@
 // tests/extension/commands/export.test.ts
 // tests HTML export command behavior
 
+import * as path from 'path';
 import * as vscode from 'vscode';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockPreviewManager } from '../../helpers/mock-services';
@@ -34,7 +35,7 @@ describe('exportToHtml', () => {
     expect(saveSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         defaultUri: expect.objectContaining({
-          fsPath: '/workspace/docs/page.html',
+          fsPath: path.normalize('/workspace/docs/page.html'),
         }),
         filters: { HTML: ['html', 'htm'] },
       })

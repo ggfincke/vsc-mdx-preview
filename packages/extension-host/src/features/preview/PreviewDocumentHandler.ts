@@ -12,6 +12,7 @@ import { resolveConfig } from './configuration/ConfigResolver';
 import type { TypeScriptConfiguration } from '../module-runtime/types/module-system';
 import { buildResolutionContext } from '../module-runtime/resolution/resolution-context';
 import type { ResolvedConfig } from '../../shared/config/types';
+import { normalizePathForComparison } from '../../shared/utils/path-utils';
 import { DocumentTracker } from './watchers/DocumentTracker';
 import { DependencyWatcher } from './watchers/DependencyWatcher';
 import { WatcherManager } from './watchers/WatcherManager';
@@ -193,7 +194,7 @@ export class PreviewDocumentHandler {
       return;
     }
 
-    if (!this._dependentFsPaths.has(fsPath)) {
+    if (!this.isDependentFsPath(fsPath)) {
       return;
     }
 
@@ -224,7 +225,7 @@ export class PreviewDocumentHandler {
       return;
     }
 
-    if (!this._dependentFsPaths.has(fsPath)) {
+    if (!this.isDependentFsPath(fsPath)) {
       return;
     }
 
@@ -262,6 +263,14 @@ export class PreviewDocumentHandler {
         entryFsDirectory,
         tsConfig: this._typescriptConfiguration,
       })
+    );
+  }
+
+  // Sass & VS Code spell Windows drive letters differently
+  private isDependentFsPath(fsPath: string): boolean {
+    const key = normalizePathForComparison(fsPath);
+    return [...this._dependentFsPaths].some(
+      (dependentPath) => normalizePathForComparison(dependentPath) === key
     );
   }
 

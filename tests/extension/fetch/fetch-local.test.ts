@@ -8,6 +8,7 @@ import * as vscode from 'vscode';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Preview } from '../../../packages/extension-host/src/features/preview/preview-manager';
 import { MAX_MODULE_FILE_SIZE_BYTES } from '../../../packages/extension-host/src/shared/constants';
+import { toModuleId } from '../../../packages/extension-host/src/shared/utils/path-utils';
 import {
   mockErrorReporter,
   mockFrameworkDetector,
@@ -35,6 +36,7 @@ vi.mock(
 );
 
 import { fetchLocal } from '../../../packages/extension-host/src/features/module-runtime/fetch/fetchLocal';
+import { PreviewWebviewBridge } from '../../../packages/extension-host/src/features/preview/PreviewWebviewBridge';
 import {
   isCoreModule,
   NOOP_MODULE,
@@ -105,6 +107,9 @@ describe('fetchLocal', () => {
     }
     const readSpy = vi.spyOn(fs.promises, 'readFile');
     const preview = createPreview(tempDir);
+    const invalidate = vi.fn(async () => {});
+    const bridge = new PreviewWebviewBridge();
+    bridge.setWebviewHandle({ invalidate } as never, { get: vi.fn() } as never);
 
     for (const [fileName] of fixtures) {
       const fsPath = path.join(tempDir, fileName);
@@ -115,10 +120,13 @@ describe('fetchLocal', () => {
         preview
       );
       expect(result).toMatchObject({
-        fsPath,
-        code: `module.exports = "webview:${fsPath}"`,
+        fsPath: toModuleId(fsPath),
+        code: `module.exports = "webview:${toModuleId(fsPath)}"`,
         dependencies: [],
       });
+      // edits must drop the same id the webview cached
+      await bridge.invalidate(fsPath);
+      expect(invalidate).toHaveBeenLastCalledWith(result?.fsPath);
     }
     expect(readSpy).not.toHaveBeenCalled();
     expect(mockResolver.resolveAsync).toHaveBeenNthCalledWith(

@@ -1,6 +1,7 @@
 // tests/helpers/mock-preview.ts
 // factory for creating mock Preview objects for tests
 
+import * as path from 'path';
 import { vi } from 'vitest';
 import type { MockDocument } from './mock-document';
 import { createMockDocument } from './mock-document';
@@ -119,7 +120,7 @@ export function createMockPreview(
   const preview: MockPreview = {
     doc,
     fsPath,
-    entryFsDirectory: fsPath.substring(0, fsPath.lastIndexOf('/')),
+    entryFsDirectory: path.dirname(fsPath),
     dependentFsPaths: new Set<string>(),
     dependencyGeneration: 0,
     commitModuleDependencySnapshot: vi.fn(

@@ -8,6 +8,7 @@ import { LogTags } from '@mdx-preview/contracts';
 // module-level tagged logger
 const log = createTaggedLogger(LogTags.PREVIEW);
 import { getThemeManager } from '../../app/services';
+import { toModuleId } from '../../shared/utils/path-utils';
 import { resolveMermaidIconPacks } from '../themes/IconPackResolver';
 import type { ThemeOverrides } from '../themes/types';
 import type { DocumentTracker } from './watchers/DocumentTracker';
@@ -174,7 +175,7 @@ export class PreviewWebviewBridge implements CssNotifier {
   // invalidate a module in the webview cache
   async invalidate(fsPath: string): Promise<void> {
     if (this.webviewHandle) {
-      await this.webviewHandle.invalidate(fsPath);
+      await this.webviewHandle.invalidate(toModuleId(fsPath));
     }
   }
 

@@ -43,7 +43,7 @@ import { handleByExtension, getScriptHandler } from '../handlers';
 import { raceTimeout } from '../../../shared/utils/async-utils';
 import {
   normalizePathForComparison,
-  normalizePathSeparators,
+  toModuleId,
 } from '../../../shared/utils/path-utils';
 
 // module-level tagged logger for module fetcher
@@ -249,8 +249,7 @@ export async function fetchLocal(
         `Cannot preview Astro module "${diskFsPath}". ${guidance}`
       );
     }
-    const fsPath =
-      path.sep === '\\' ? normalizePathSeparators(diskFsPath) : diskFsPath;
+    const fsPath = toModuleId(diskFsPath);
 
     // image handlers only need the validated path to create a webview URI
     if ((IMAGE_EXTENSIONS as readonly string[]).includes(extname)) {

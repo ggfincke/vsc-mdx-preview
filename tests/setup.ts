@@ -1,7 +1,14 @@
 // tests/setup.ts
 // global test setup & mocks
 
+import * as fs from 'fs';
+import * as os from 'os';
 import { vi, beforeEach, afterEach } from 'vitest';
+
+// CI's Windows temp dir is a short 8.3 path (RUNNER~1) that realpath expands
+if (process.platform === 'win32') {
+  process.env.TEMP = fs.realpathSync.native(os.tmpdir());
+}
 
 // mock logging to prevent noise in test output
 vi.mock('../packages/extension-host/src/shared/logging/logger', () => ({

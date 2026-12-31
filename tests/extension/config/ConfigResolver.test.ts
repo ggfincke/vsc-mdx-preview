@@ -83,10 +83,10 @@ describe('ConfigResolver', () => {
       mockFindUp.mockReturnValue(undefined);
 
       expect(getConfigCandidatePaths('/workspace/docs/doc.mdx')).toEqual([
-        '/workspace/docs/.mdx-previewrc.json',
-        '/workspace/docs/.mdx-previewrc',
-        '/workspace/.mdx-previewrc.json',
-        '/workspace/.mdx-previewrc',
+        path.normalize('/workspace/docs/.mdx-previewrc.json'),
+        path.normalize('/workspace/docs/.mdx-previewrc'),
+        path.normalize('/workspace/.mdx-previewrc.json'),
+        path.normalize('/workspace/.mdx-previewrc'),
       ]);
 
       const result = resolveConfig('/workspace/doc.mdx');
@@ -160,10 +160,10 @@ describe('ConfigResolver', () => {
       expect(
         mockWatchConfigCandidate.mock.calls.map(([filePath]) => filePath)
       ).toEqual([
-        '/workspace/src/.mdx-previewrc.json',
-        '/workspace/src/.mdx-previewrc',
-        '/workspace/.mdx-previewrc.json',
-        '/workspace/.mdx-previewrc',
+        path.normalize('/workspace/src/.mdx-previewrc.json'),
+        path.normalize('/workspace/src/.mdx-previewrc'),
+        path.normalize('/workspace/.mdx-previewrc.json'),
+        path.normalize('/workspace/.mdx-previewrc'),
       ]);
 
       watch.dispose();

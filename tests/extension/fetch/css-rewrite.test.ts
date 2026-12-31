@@ -12,7 +12,7 @@ import { CSS_EXTENSIONS } from '../../../packages/extension-host/src/shared/cons
 
 describe('CSS reference rewriting', () => {
   it('rewrites relative url() & @import tokens while preserving inert URLs', async () => {
-    const fsPath = path.join('/workspace', 'styles', 'main.css');
+    const fsPath = path.resolve('/workspace', 'styles', 'main.css');
     const getWebviewUri = vi.fn(
       (resourcePath: string) => `webview:${resourcePath}`
     );
@@ -35,16 +35,16 @@ describe('CSS reference rewriting', () => {
     ).handle(css, fsPath, context);
 
     expect(result.css).toContain(
-      `url('webview:${path.join('/workspace', 'images', 'hero.png')}?size=2#top')`
+      `url('webview:${path.resolve('/workspace', 'images', 'hero.png')}?size=2#top')`
     );
     expect(result.css).toContain(
-      `url(webview:${path.join('/workspace', 'styles', 'icons', 'mask.svg')})`
+      `url(webview:${path.resolve('/workspace', 'styles', 'icons', 'mask.svg')})`
     );
     expect(result.css).toContain(
-      `@import 'webview:${path.join('/workspace', 'styles', 'theme', 'base.css')}'`
+      `@import 'webview:${path.resolve('/workspace', 'styles', 'theme', 'base.css')}'`
     );
     expect(result.css).toContain(
-      `url("webview:${path.join('/workspace', 'theme', 'fonts.css')}")`
+      `url("webview:${path.resolve('/workspace', 'theme', 'fonts.css')}")`
     );
     expect(result.css).toContain("url('../ignored-comment.png')");
     expect(result.css).toContain('"url(\'../ignored-string.png\')"');

@@ -10,6 +10,11 @@ export function normalizePathSeparators(filePath: string): string {
   return filePath.replace(/\\/g, '/');
 }
 
+// * webview module ids use forward slashes on Windows; fetch & invalidate must match
+export function toModuleId(fsPath: string): string {
+  return path.sep === '\\' ? normalizePathSeparators(fsPath) : fsPath;
+}
+
 // convert a path to an absolute path, resolving relative to a base directory
 export function toAbsolutePath(inputPath: string, baseDir: string): string {
   if (path.isAbsolute(inputPath)) {
