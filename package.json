@@ -851,18 +851,18 @@
     "@vscode/vsce": "^4.1.1",
     "concurrently": "^10.1.0",
     "dependency-cruiser": "^18.9.1",
-    "dompurify": "^3.5.2",
+    "dompurify": "^3.5.3",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.3.0",
-    "katex": "^0.19.1",
+    "katex": "^0.19.6",
     "ovsx": "1.5.0",
     "prettier": "^3.10.3",
     "sass": "^1.109.0",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
   "dependencies": {
@@ -871,7 +871,7 @@
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-react": "^8.1.5",
     "@tailwindcss/postcss": "^4.3.5",
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "comlink": "^4.4.2",
     "enhanced-resolve": "^5.27.3",
     "es-module-lexer": "^3.0.6",
@@ -880,11 +880,11 @@
     "lodash.debounce": "^4.0.8",
     "mdx-forge": "^0.12.0",
     "postcss": "^8.5.35",
-    "remark-mdx": "^3.1.1",
+    "remark-mdx": "^3.2.0",
     "remark-parse": "^11.0.0",
     "sucrase": "^3.35.1",
     "tailwindcss": "^4.3.5",
-    "unified": "^11.0.5",
+    "unified": "^11.0.6",
     "unist-util-visit": "^5.2.0"
   },
   "extensionPack": [
@@ -892,8 +892,12 @@
   ],
   "overrides": {
     "@types/node": "$@types/node",
+    "@vscode/vsce": {
+      "minimatch": "^11.0.31"
+    },
     "comlink": "^4.4.2",
-    "inline-style-parser": "^0.2.11"
+    "inline-style-parser": "^0.2.11",
+    "katex": "$katex"
   },
   "sideEffects": false,
   "directories": {
