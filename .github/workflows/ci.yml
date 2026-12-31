@@ -83,3 +83,56 @@ jobs:
           name: vscode-mdx-preview-${{ github.sha }}
           path: '*.vsix'
           retention-days: 7
+
+  # open the packaged extension in the oldest supported & newest VS Code
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        vscode: [minimum, latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.24.0'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download VSIX artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: vscode-mdx-preview-${{ github.sha }}
+          path: ${{ runner.temp }}/vsix
+
+      - name: Download VS Code
+        env:
+          CHANNEL: ${{ matrix.vscode }}
+        run: |
+          if [ "$CHANNEL" = minimum ]; then
+            version=$(node -p 'require("./package.json").engines.vscode.replace("^", "")')
+          else
+            version=$(curl -fsSL --retry 3 https://update.code.visualstudio.com/api/releases/stable | jq -r '.[0]')
+          fi
+          curl -fsSL --retry 3 "https://update.code.visualstudio.com/api/versions/$version/linux-x64/stable" -o "$RUNNER_TEMP/vscode.json"
+          curl -fsSL --retry 3 "$(jq -r .url "$RUNNER_TEMP/vscode.json")" -o "$RUNNER_TEMP/vscode.tar.gz"
+          echo "$(jq -r .sha256hash "$RUNNER_TEMP/vscode.json")  $RUNNER_TEMP/vscode.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/vscode.tar.gz" -C "$RUNNER_TEMP"
+          jq -r '"VS Code " + .productVersion' "$RUNNER_TEMP/vscode.json"
+
+      # Ubuntu blocks the user namespaces that VS Code's sandbox needs
+      - name: Allow the VS Code sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Run packaged preview smoke test
+        env:
+          VSCODE_EXECUTABLE: ${{ runner.temp }}/VSCode-linux-x64/code
+        run: xvfb-run --auto-servernum npm run test:vsix -- "$RUNNER_TEMP"/vsix/*.vsix
