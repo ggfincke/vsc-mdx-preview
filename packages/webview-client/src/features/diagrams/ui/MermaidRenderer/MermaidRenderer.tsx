@@ -44,7 +44,6 @@ function isDarkMermaidTheme(theme: string): boolean {
 
 // cache for mermaid initialization - avoid re-initializing w/ same config
 let lastInitializedTheme: string | null = null;
-let lastInitializedDark: boolean | null = null;
 
 interface MermaidProps {
   code: string;
@@ -65,7 +64,6 @@ export const MermaidRenderer = createDiagramRenderer<MermaidProps>({
   render: async (_props, signal, mermaidTheme) => {
     const { code, id } = _props;
     const theme = isMermaidTheme(mermaidTheme) ? mermaidTheme : 'default';
-    const isDark = isDarkMermaidTheme(theme);
 
     const mermaid = await loadMermaid();
 
@@ -74,46 +72,17 @@ export const MermaidRenderer = createDiagramRenderer<MermaidProps>({
     registerBuiltinIconPacks(mermaid);
     registerDynamicIconPacks(mermaid, getPendingDynamicPacks());
 
-    // only re-initialize if theme or dark state changed (perf optimization)
-    const needsReinit =
-      lastInitializedTheme !== theme || lastInitializedDark !== isDark;
-
-    if (needsReinit) {
-      // initialize mermaid w/ strict config (no foreignObject)
+    // only re-initialize if theme changed (perf optimization)
+    if (lastInitializedTheme !== theme) {
+      // mermaid 13 draws labels as SVG text & picks readable label colors
       // theme is controlled by user setting (mdx-preview.preview.mermaidTheme)
       mermaid.default.initialize({
         startOnLoad: false,
         theme,
         securityLevel: 'strict',
-        // disable HTML labels at the root so node labels render as pure SVG text
-        // the flowchart-scoped flag is deprecated & ignored; mermaid's root
-        // htmlLabels defaults true, so foreignObject leaks through w/o this
-        htmlLabels: false,
         sequence: { useMaxWidth: true },
-        // fix ER diagram relationship label contrast
-        themeCSS: `
-          .edgeLabel text,
-          .edgeLabel tspan,
-          .edgeLabel span,
-          .edgeLabel .label text,
-          .edgeLabel .label tspan,
-          .edgeLabel .label span,
-          .edgeLabel foreignObject div {
-            fill: ${isDark ? '#fff' : '#000'} !important;
-            color: ${isDark ? '#fff' : '#000'} !important;
-          }
-          .relationshipLabelBox,
-          .relationshipLabelBox rect,
-          .edgeLabel .label rect.background {
-            fill: ${isDark ? '#1e1e1e' : '#ffffff'} !important;
-            stroke: ${isDark ? '#555' : '#ccc'} !important;
-            stroke-width: 1px !important;
-            opacity: 1 !important;
-          }
-        `,
       });
       lastInitializedTheme = theme;
-      lastInitializedDark = isDark;
     }
 
     if (signal.isCancelled()) {

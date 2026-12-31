@@ -802,7 +802,7 @@
     "prebuild": "npm run generate:settings && npm run generate:preload && npm run generate:shims && npm run generate:schema && npm run format:generated",
     "typecheck": "npm run typecheck:root && npm run typecheck:packages",
     "typecheck:root": "tsc --noEmit",
-    "typecheck:packages": "tsc -p packages/contracts/tsconfig.json --noEmit && tsc -p packages/runtime-utils/tsconfig.json --noEmit && tsc -p packages/codegen/tsconfig.json --noEmit",
+    "typecheck:packages": "tsc -p packages/contracts/tsconfig.json --noEmit && tsc -p packages/runtime-utils/tsconfig.json --noEmit && tsc -p packages/codegen/tsconfig.json --noEmit && tsc -p packages/webview-client/tsconfig.json --noEmit",
     "build:extension": "npm run typecheck && node esbuild.config.mjs",
     "build:extension:prod": "npm run typecheck && node esbuild.config.mjs --production",
     "build:extension:fast": "node esbuild.config.mjs",
