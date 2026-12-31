@@ -12,6 +12,7 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -25,7 +26,6 @@ jobs:
         with:
           node-version: '24.24.0'
           cache: npm
-      - run: npm install --global npm@11.21.3
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run lint
@@ -70,6 +70,7 @@ jobs:
   publish:
     needs: prepare
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -78,7 +79,6 @@ jobs:
         with:
           node-version: '24.24.0'
           cache: npm
-      - run: npm install --global npm@11.21.3
       - run: npm ci
       - uses: actions/download-artifact@v8
         with:
