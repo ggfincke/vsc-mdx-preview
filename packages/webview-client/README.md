@@ -35,6 +35,7 @@ src/
 │   ├── diagrams/        # Mermaid, PlantUML, Graphviz
 │   ├── code-block/      # Code block enhancement and KaTeX helpers
 │   ├── lightbox/        # Fullscreen image viewer
+│   ├── shims/           # VS Code dark mode styles for framework shims
 │   └── theme/           # Theme data and runtime logic
 ├── generated/           # Generated preload and shim barrel files
 ├── platform/rpc/        # Webview RPC client and handler factory
