@@ -233,7 +233,7 @@ function registryAdapters(directory, version) {
       }
       run(
         path.join(root, 'node_modules/.bin/vsce'),
-        ['publish', '--packagePath', artifact],
+        ['publish', '--oidc', '--packagePath', artifact],
         { stdio: 'inherit' }
       );
       await verifyRemote(await waitForUpload(() => request(url)), sha256);
